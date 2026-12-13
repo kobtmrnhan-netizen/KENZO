@@ -10,7 +10,266 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-      /* === VÒNG TRÒN CHẠY THEO PHẦN TRĂM (CONIC GRADIENT) === */
+/* === BẢNG CHỌN TẢI / GETKEY GIỮA MÀN HÌNH + BANNER NGẦU === */
+#versionModal.modal {
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 16px;
+    background: rgba(3, 5, 12, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+#versionModal.modal.active {
+    display: flex !important;
+    animation: kzModalFadeIn 0.22s ease;
+}
+
+@keyframes kzModalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#versionModal .modal-content-version {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 0 0 18px 0;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(165deg, rgba(15, 23, 42, 0.98), rgba(7, 9, 14, 0.99));
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.8),
+        0 0 28px rgba(139, 92, 246, 0.28);
+    animation: kzCenterModalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes kzCenterModalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.kz-modal-banner-wrap {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    background: #07090e;
+}
+
+.kz-modal-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.76) contrast(1.1);
+}
+
+.kz-modal-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(7, 9, 14, 0.12) 0%,
+        rgba(7, 9, 14, 0.68) 62%,
+        rgba(7, 9, 14, 0.99) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px 16px;
+}
+
+.kz-modal-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.kz-modal-pill {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(168, 85, 247, 0.22);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    color: #f3e8ff;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.kz-modal-pill.os-android {
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.kz-modal-pill.os-iphone {
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.32);
+}
+
+.kz-modal-app-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.kz-modal-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    flex-shrink: 0;
+}
+
+.kz-modal-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.kz-modal-sub {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    margin-top: 2px;
+}
+
+.kz-modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(7, 9, 14, 0.76);
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.kz-modal-close-btn:hover {
+    background: rgba(239, 68, 68, 0.88);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.kz-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 15px 16px 0 16px;
+}
+
+.kz-modal-btn-key {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 12px;
+    border-radius: 13px;
+    font-weight: 800;
+    font-size: 13px;
+    color: #f3e8ff;
+    background: linear-gradient(135deg, rgba(35, 22, 62, 0.96), rgba(15, 23, 42, 0.98));
+    border: 1px solid rgba(192, 132, 252, 0.55);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: 0.22s;
+    overflow: hidden;
+}
+
+.kz-modal-btn-key i {
+    color: #e879f9;
+    font-size: 14px;
+    filter: drop-shadow(0 0 7px rgba(217, 70, 239, 0.9));
+    animation: skullKeyPulse 2.2s ease-in-out infinite;
+}
+
+.kz-modal-btn-key:hover {
+    transform: translateY(-2px);
+    border-color: #e879f9;
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.55);
+}
+
+.kz-modal-btn-dl {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 12px;
+    border-radius: 13px;
+    font-weight: 800;
+    font-size: 13px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5, #3730a3);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: 0.22s;
+}
+
+.kz-modal-btn-dl::before {
+    content: '';
+    position: absolute;
+    inset: -2.5px;
+    border-radius: 14px;
+    padding: 2.5px;
+    background:
+        radial-gradient(circle at 50% 50%, #facc15 0 24%, transparent 26%),
+        linear-gradient(135deg, #da251d 0%, #ef4444 50%, #b91c1c 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    box-shadow: 0 0 11px rgba(218, 37, 29, 0.85), 0 0 7px rgba(250, 204, 21, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    animation: vnFlagBorderPulse 2.8s ease-in-out infinite;
+}
+
+.kz-modal-btn-dl::after {
+    content: '★';
+    position: absolute;
+    top: -7px;
+    right: 9px;
+    font-size: 10px;
+    line-height: 1;
+    color: #facc15;
+    text-shadow: 0 0 6px rgba(250, 204, 21, 0.95), 0 0 2px #da251d;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    animation: vnFlagBorderPulse 2.8s ease-in-out infinite;
+}
+
+.kz-modal-btn-dl:hover {
+    transform: translateY(-2px);
+}
+
+/* === VÒNG TRÒN CHẠY THEO PHẦN TRĂM (CONIC GRADIENT) === */
 .loading-circle {
     position: relative !important;
     width: 150px !important;
@@ -605,6 +864,41 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
     border-color: #6366f1;
     background: rgba(99,102,241,0.18);
 }
+.app-actions .btn-app-key {
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(168, 85, 247, 0.45);
+    background: linear-gradient(135deg, rgba(30, 20, 50, 0.95), rgba(15, 23, 42, 0.95));
+    color: #f3e8ff;
+}
+
+.app-actions .btn-app-key i {
+    color: #e879f9;
+    font-size: 12px;
+    filter: drop-shadow(0 0 6px rgba(217, 70, 239, 0.85));
+    animation: skullKeyPulse 2.2s ease-in-out infinite;
+}
+
+.app-actions .btn-app-key:hover {
+    border-color: #d946ef;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+}
+
+.app-actions .btn-app-key:hover i {
+    color: #ffffff;
+    transform: scale(1.15);
+}
+
+@keyframes skullKeyPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 4px rgba(192, 132, 252, 0.6));
+    }
+    50% {
+        transform: scale(1.12);
+        filter: drop-shadow(0 0 9px rgba(232, 121, 249, 0.95));
+    }
+}
 .btn-app-download {
     flex: 1.25;
     background: linear-gradient(135deg, #6366f1, #4f46e5);
@@ -622,6 +916,58 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
 }
 .btn-app-download:hover {
     box-shadow: 0 0 14px rgba(99,102,241,0.5);
+}
+.app-actions .btn-app-download {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    z-index: 1;
+}
+
+.app-actions .btn-app-download::before {
+    content: '';
+    position: absolute;
+    inset: -2.5px;
+    border-radius: 12px;
+    padding: 2.5px;
+    background:
+        radial-gradient(circle at 50% 50%, #facc15 0 24%, transparent 26%),
+        linear-gradient(135deg, #da251d 0%, #ef4444 50%, #b91c1c 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    box-shadow: 0 0 10px rgba(218, 37, 29, 0.8), 0 0 6px rgba(250, 204, 21, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    animation: vnFlagBorderPulse 2.8s ease-in-out infinite;
+}
+
+/* Chấm sao vàng nhỏ chạy/nháy trên mép viền đỏ */
+.app-actions .btn-app-download::after {
+    content: '★';
+    position: absolute;
+    top: -7px;
+    right: 8px;
+    font-size: 10px;
+    line-height: 1;
+    color: #facc15;
+    text-shadow: 0 0 6px rgba(250, 204, 21, 0.95), 0 0 2px #da251d;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    animation: vnFlagBorderPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes vnFlagBorderPulse {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    40%, 60% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
       .top-chart-item { display: flex; align-items: center; gap: 15px; padding: 15px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 10px; cursor: pointer; }
 .rank-1 { border-color: #fbbf24; box-shadow: 0 0 15px rgba(251,191,36,0.2); }
@@ -1208,12 +1554,19 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
             <div class="form-group"><label>Package (pkg)</label><input type="text" id="gPkg" class="form-input"></div>
             <div class="form-group"><label>Dung lượng (VD: 15 MB)</label><input type="text" id="gSize" class="form-input"></div>
             <div class="form-group">
-            <label>Hệ điều hành (Android / iPhone)</label>
-            <select id="gOs" class="form-input">
-            <option value="ANDROID">Android (Robot)</option>
-            <option value="IPHONE">iPhone (Táo)</option>
-            </select>
-        </div>
+                <label>Hệ điều hành (Có thể chọn 1 hoặc cả 2)</label>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; background:var(--bg); border:1px solid var(--border); padding:10px 12px; border-radius:10px;">
+                    <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:#10b981; font-weight:700;">
+                        <input type="checkbox" class="g-os-cb" value="ANDROID" checked style="width:16px; height:16px; accent-color:#10b981;">
+                        <span><i class="fa-brands fa-android"></i> Android (Robot)</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:#f8fafc; font-weight:700;">
+                        <input type="checkbox" class="g-os-cb" value="IPHONE" style="width:16px; height:16px; accent-color:#38bdf8;">
+                        <span><i class="fa-brands fa-apple"></i> iPhone (Táo)</span>
+                    </label>
+                </div>
+            </div>
+
             <div class="form-group">
             <label>Phiên bản (VD: V1, V6, V8)</label>
             <input type="text" id="gVer" class="form-input" placeholder="VD: V1, V6, V8...">
@@ -1531,11 +1884,38 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
 <footer style="text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
     <p>© 2026 <strong style="color: var(--text);">KENZO 健藏</strong> Studio. All Rights Reserved.</p>
 </footer>
-<div id="versionModal" class="modal">
+<div id="versionModal" class="modal" onclick="if(event.target===this) closeModal()">
     <div class="modal-content-version">
-        <div class="version-header"><div><div class="sub">CHỌN PHIÊN BẢN</div><h3 id="modalGameTitle">Tên Game</h3></div><button class="close-btn-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div>
-        <div class="version-option" id="btnModalDownload" onclick="executeDownload()"><div class="v-icon blue"><i class="fa-solid fa-download"></i></div><div class="v-info"><h4>Tải App</h4><p id="modalGameSub">V1 | 14.65MB</p></div><i class="fa-solid fa-chevron-right v-arrow"></i></div>
-        <div class="version-option" id="btnModalGetKey" onclick="executeGetKey()"><div class="v-icon green"><i class="fa-solid fa-key"></i></div><div class="v-info"><h4>Get Key Free</h4><p>Lấy key để dùng app</p></div><i class="fa-solid fa-chevron-right v-arrow"></i></div>
+        <button type="button" class="kz-modal-close-btn" onclick="closeModal()" aria-label="Đóng">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="kz-modal-banner-wrap">
+            <img id="modalGameBanner" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80" alt="Banner" class="kz-modal-banner-img">
+            <div class="kz-modal-banner-overlay">
+                <div class="kz-modal-badge-row">
+                    <span id="modalGameOsPill" class="kz-modal-pill os-android"><i class="fa-brands fa-android"></i> ANDROID</span>
+                    <span id="modalGameVerPill" class="kz-modal-pill">V1</span>
+                    <span id="modalGameSizePill" class="kz-modal-pill">MOD</span>
+                </div>
+                <div class="kz-modal-app-row">
+                    <img id="modalGameIcon" src="https://via.placeholder.com/150" alt="Icon" class="kz-modal-icon" onerror="this.src='https://via.placeholder.com/150'">
+                    <div>
+                        <div id="modalGameTitle" class="kz-modal-title">Tên Game</div>
+                        <div id="modalGameSub" class="kz-modal-sub">V1 | 14.65MB</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kz-modal-actions">
+            <button type="button" id="btnModalGetKey" class="kz-modal-btn-key" onclick="executeGetKey()">
+                <i class="fa-solid fa-skull"></i> GetKey
+            </button>
+            <button type="button" id="btnModalDownload" class="kz-modal-btn-dl" onclick="executeDownload()">
+                <i class="fa-solid fa-download"></i> Tải
+            </button>
+        </div>
     </div>
 </div>
 <div id="authModal" class="modal">
@@ -1604,12 +1984,19 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
             <div class="form-group"><label>Package</label><input type="text" id="egPkg" class="form-input"></div>
             <div class="form-group"><label>Dung lượng</label><input type="text" id="egSize" class="form-input"></div>
             <div class="form-group">
-            <label>Hệ điều hành (Android / iPhone)</label>
-            <select id="egOs" class="form-input">
-            <option value="ANDROID">Android (Robot)</option>
-            <option value="IPHONE">iPhone (Táo)</option>
-            </select>
-        </div>
+                <label>Hệ điều hành (Có thể chọn 1 hoặc cả 2)</label>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; background:var(--bg); border:1px solid var(--border); padding:10px 12px; border-radius:10px;">
+                    <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:#10b981; font-weight:700;">
+                        <input type="checkbox" class="eg-os-cb" value="ANDROID" style="width:16px; height:16px; accent-color:#10b981;">
+                        <span><i class="fa-brands fa-android"></i> Android (Robot)</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:#f8fafc; font-weight:700;">
+                        <input type="checkbox" class="eg-os-cb" value="IPHONE" style="width:16px; height:16px; accent-color:#38bdf8;">
+                        <span><i class="fa-brands fa-apple"></i> iPhone (Táo)</span>
+                    </label>
+                </div>
+            </div>
+
             <div class="form-group">
             <label>Phiên bản (VD: V1, V6, V8)</label>
             <input type="text" id="egVer" class="form-input" placeholder="VD: V1, V6, V8...">
@@ -2575,11 +2962,15 @@ function generateAppCard(a) {
     const btnDownloadClass = isBaoTri ? 'btn-app-download disabled' : 'btn-app-download';
     const btnDownloadAttr = isBaoTri ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : `onclick="openModal('${a.id}')"`;
 
-    const isIphone = (a.os || 'ANDROID').toUpperCase() === 'IPHONE';
+    const osList = normalizeGameOsList(a.os);
+    const hasAndroid = osList.includes('ANDROID');
+    const hasIphone = osList.includes('IPHONE');
     const verLabel = isBaoTri ? 'Bảo trì' : ((a.version || 'V1').trim() || 'V1');
-    const osBadgeHtml = isIphone
-        ? `<span class="app-os-inline" style="color:#f8fafc; background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.28);"><i class="fa-brands fa-apple"></i> IPHONE</span>`
-        : `<span class="app-os-inline" style="color:#10b981; background:rgba(16,185,129,0.14); border-color:rgba(16,185,129,0.35);"><i class="fa-brands fa-android"></i> ANDROID</span>`;
+    const osBadgeHtml = (hasAndroid && hasIphone)
+        ? `<span class="app-os-inline" style="color:#38bdf8; background:rgba(56,189,248,0.14); border-color:rgba(56,189,248,0.35);"><i class="fa-brands fa-android" style="color:#10b981;"></i> &amp; <i class="fa-brands fa-apple" style="color:#f8fafc;"></i> BOTH</span>`
+        : (hasIphone
+            ? `<span class="app-os-inline" style="color:#f8fafc; background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.28);"><i class="fa-brands fa-apple"></i> IPHONE</span>`
+            : `<span class="app-os-inline" style="color:#10b981; background:rgba(16,185,129,0.14); border-color:rgba(16,185,129,0.35);"><i class="fa-brands fa-android"></i> ANDROID</span>`);
 
     return `
         <div class="app-list-item">
@@ -2599,7 +2990,7 @@ function generateAppCard(a) {
                     <span class="view-counter" data-view-key="download/app_${a.id}" style="font-size:10px;"><i class="fa-regular fa-eye"></i> <span class="view-count">0</span></span>
                 </div>
                 <div class="app-actions">
-                    <button class="btn-app-key" onclick="openModal('${a.id}')"><i class="fa-solid fa-key"></i> Key</button>
+                    <button class="btn-app-key" onclick="openModal('${a.id}')"><i class="fa-solid fa-skull"></i> GET KEY</button>
                     <button class="${btnDownloadClass}" ${btnDownloadAttr}>${isBaoTri ? 'Bảo Trì' : 'Tải'} <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
                 </div>
             </div>
@@ -2639,10 +3030,55 @@ function openModal(id) {
         document.getElementById('whyLoginModal').classList.add('active');
         return;
     }
-    currentModalAppId = id; let app = apps.find(a => a.id == id); if(!app) return;
-    document.getElementById('modalGameTitle').innerText = app.name; document.getElementById('modalGameSub').innerText = `V1 | ${app.size}`;
+    currentModalAppId = id;
+    let app = apps.find(a => a.id == id);
+    if (!app) return;
+
+    const bannerUrl = app.banner || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80';
+    const iconUrl = app.icon || 'https://via.placeholder.com/150';
+    const osList = normalizeGameOsList(app.os);
+    const hasAndroid = osList.includes('ANDROID');
+    const hasIphone = osList.includes('IPHONE');
+    const verLabel = (app.version || 'V1').trim() || 'V1';
+    const sizeLabel = app.size || 'MOD';
+
+    const bannerEl = document.getElementById('modalGameBanner');
+    const iconEl = document.getElementById('modalGameIcon');
+    const osPillEl = document.getElementById('modalGameOsPill');
+    const verPillEl = document.getElementById('modalGameVerPill');
+    const sizePillEl = document.getElementById('modalGameSizePill');
+
+    if (bannerEl) bannerEl.src = bannerUrl;
+    if (iconEl) iconEl.src = iconUrl;
+    if (osPillEl) {
+        if (hasAndroid && hasIphone) {
+            osPillEl.className = 'kz-modal-pill';
+            osPillEl.innerHTML = '<i class="fa-brands fa-android" style="color:#10b981;"></i> ANDROID &amp; <i class="fa-brands fa-apple"></i> IPHONE';
+        } else if (hasIphone) {
+            osPillEl.className = 'kz-modal-pill os-iphone';
+            osPillEl.innerHTML = '<i class="fa-brands fa-apple"></i> IPHONE';
+        } else {
+            osPillEl.className = 'kz-modal-pill os-android';
+            osPillEl.innerHTML = '<i class="fa-brands fa-android"></i> ANDROID';
+        }
+    }
+
+    if (verPillEl) verPillEl.innerText = verLabel;
+    if (sizePillEl) sizePillEl.innerText = sizeLabel;
+
+    document.getElementById('modalGameTitle').innerText = app.name;
+    document.getElementById('modalGameSub').innerText = `${verLabel} | ${sizeLabel} • ${app.cat || 'MOD'}`;
+
     const keyBtn = document.getElementById('btnModalGetKey');
-    if (app.getKeyLink && app.getKeyLink !== '#' && app.getKeyLink !== '') { keyBtn.style.display = 'flex'; } else { keyBtn.style.display = 'none'; }
+    const actionsWrap = document.querySelector('#versionModal .kz-modal-actions');
+    if (app.getKeyLink && app.getKeyLink !== '#' && app.getKeyLink !== '') {
+        keyBtn.style.display = 'flex';
+        if (actionsWrap) actionsWrap.style.gridTemplateColumns = '1fr 1fr';
+    } else {
+        keyBtn.style.display = 'none';
+        if (actionsWrap) actionsWrap.style.gridTemplateColumns = '1fr';
+    }
+
     document.getElementById('versionModal').classList.add('active');
 }
 function closeModal() { document.getElementById('versionModal').classList.remove('active'); }
@@ -2858,11 +3294,31 @@ function renderPurchaseHistory() {
     if(visitContainer) { visitContainer.innerHTML = visits.map(v => `<tr><td>${v.time}</td><td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${v.device}">${v.device.split(' ')[0]}</td></tr>`).join(''); }
 }
 
+function normalizeGameOsList(rawOs) {
+    if (Array.isArray(rawOs)) {
+        const list = rawOs.map(x => String(x).toUpperCase().trim()).filter(x => x === 'ANDROID' || x === 'IPHONE');
+        return list.length ? Array.from(new Set(list)) : ['ANDROID'];
+    }
+    const str = String(rawOs || 'ANDROID').toUpperCase();
+    const list = [];
+    if (str.includes('ANDROID')) list.push('ANDROID');
+    if (str.includes('IPHONE') || str.includes('IOS')) list.push('IPHONE');
+    return list.length ? list : ['ANDROID'];
+}
+
+function getCheckedGameOs(selector) {
+    const selected = [];
+    document.querySelectorAll(selector + ':checked').forEach(cb => {
+        selected.push(cb.value.toUpperCase());
+    });
+    return selected;
+}
+
 function addNewGame() {
     const name = document.getElementById('gName').value.trim(),
           pkg = document.getElementById('gPkg').value.trim(),
           size = document.getElementById('gSize').value.trim(),
-          os = (document.getElementById('gOs')?.value || 'ANDROID').toUpperCase(),
+          osList = getCheckedGameOs('.g-os-cb'),
           version = (document.getElementById('gVer')?.value || 'V1').trim() || 'V1',
           cat = document.getElementById('gCat').value.trim().toUpperCase() || 'GAME',
           downloadLink = document.getElementById('gDownload').value.trim(),
@@ -2870,8 +3326,9 @@ function addNewGame() {
           icon = document.getElementById('gIcon').value.trim() || 'logoff.png',
           banner = document.getElementById('gBanner').value.trim() || 'bannerdv1.png';
     if(!name || !downloadLink) return showToast('Vui lòng nhập Tên và Link Tải!');
+    if(osList.length === 0) return showToast('Vui lòng chọn ít nhất 1 thiết bị (Android hoặc iPhone)!');
     const newId = Date.now(),
-          newGame = { id: newId, idCode: 'GAME-' + newId.toString().slice(-4), name: name, pkg: pkg, size: size, os: os, version: version, cat: cat, downloads: 0, icon: icon, banner: banner, desc: name, downloadLink: downloadLink, getKeyLink: getKeyLink };
+          newGame = { id: newId, idCode: 'GAME-' + newId.toString().slice(-4), name: name, pkg: pkg, size: size, os: osList, version: version, cat: cat, downloads: 0, icon: icon, banner: banner, desc: name, downloadLink: downloadLink, getKeyLink: getKeyLink };
     db.ref('apps/game_' + newId).set(newGame).then(() => {
         showToast('✅ Đã thêm game thành công!');
         document.getElementById('gameForm').classList.add('hidden');
@@ -2879,8 +3336,9 @@ function addNewGame() {
             const el = document.getElementById(id);
             if (el) el.value = '';
         });
-        const osEl = document.getElementById('gOs');
-        if (osEl) osEl.value = 'ANDROID';
+        document.querySelectorAll('.g-os-cb').forEach(cb => {
+            cb.checked = (cb.value === 'ANDROID');
+        });
     }).catch(err => showToast('Lỗi: ' + err.message));
 }
 
@@ -3057,11 +3515,13 @@ function openEditModal(type, id) {
 function closeEditModal() { document.getElementById('editItemModal').classList.remove('active'); }
 function saveEditItem() {
     if (currentEditType === 'game') {
+        const osList = getCheckedGameOs('.eg-os-cb');
+        if(osList.length === 0) return showToast('Vui lòng chọn ít nhất 1 thiết bị (Android hoặc iPhone)!');
         const updatedGame = {
             name: document.getElementById('egName').value.trim(),
             pkg: document.getElementById('egPkg').value.trim(),
             size: document.getElementById('egSize').value.trim(),
-            os: (document.getElementById('egOs')?.value || 'ANDROID').toUpperCase(),
+            os: osList,
             version: (document.getElementById('egVer')?.value || 'V1').trim() || 'V1',
             cat: document.getElementById('egCat').value.trim().toUpperCase() || 'GAME',
             downloadLink: document.getElementById('egDownload').value.trim(),
@@ -3070,6 +3530,7 @@ function saveEditItem() {
             banner: document.getElementById('egBanner').value.trim() || 'bannerdv1.png'
         };
         if(!updatedGame.name) return showToast('Tên không được để trống!');
+
         db.ref('apps').once('value').then(snap => {
             const data = snap.val();
             for(let key in data) { if(data[key].id == currentEditId) { db.ref('apps/' + key).update(updatedGame).then(() => { showToast('✅ Đã cập nhật Game!'); closeEditModal(); }); return; } }
