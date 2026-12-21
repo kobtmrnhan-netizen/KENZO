@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KENZO 健藏 - Kho Ứng Dụng & Studio</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
@@ -671,6 +672,14 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
 .profile-avatar-box::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 5px solid var(--purple); border-bottom-color: transparent; z-index: 3; box-shadow: 0 0 20px var(--purple), inset 0 0 10px var(--purple); }
 .profile-avatar { z-index: 2; }
 .profile-ring { position: absolute; inset: -10px; border-radius: 50%; border: 2px dashed rgba(6,182,212,0.6); animation: spinRing 10s linear infinite; }
+/* Five animated technology nodes orbiting the KENZO avatar */
+.profile-orbit-tech{position:absolute;inset:-37px;border:1px solid rgba(34,211,238,.38);border-radius:50%;pointer-events:none;z-index:4;animation:kzOrbitSpin 14s linear infinite;box-shadow:0 0 12px rgba(34,211,238,.12),inset 0 0 12px rgba(139,92,246,.10)}
+.profile-orbit-tech::before{content:"";position:absolute;inset:10px -5px;border:1px dashed rgba(168,85,247,.58);border-radius:50%;transform:rotate(32deg)}
+.profile-orbit-tech::after{content:"";position:absolute;inset:-8px 13px;border:1px solid rgba(6,182,212,.28);border-radius:50%;transform:rotate(-38deg)}
+.profile-orbit-tech span{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#67e8f9 25%,#8b5cf6 68%,#312e81 100%);border:1px solid rgba(224,242,254,.9);box-shadow:0 0 8px #22d3ee,0 0 17px rgba(168,85,247,.9);transform:rotate(calc(var(--node,0)*72deg)) translateY(-74px)}
+.profile-orbit-tech span:nth-child(1){--node:0}.profile-orbit-tech span:nth-child(2){--node:1}.profile-orbit-tech span:nth-child(3){--node:2}.profile-orbit-tech span:nth-child(4){--node:3}.profile-orbit-tech span:nth-child(5){--node:4}
+@keyframes kzOrbitSpin{to{transform:rotate(360deg)}}
+
 @keyframes spinRing { 100% { transform: rotate(360deg); } }
 .profile-badge { background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.4); padding: 6px 20px; border-radius: 20px; font-size: 12px; font-weight: 800; color: #a855f7; letter-spacing: 1px; margin-bottom: 15px; }
 .profile-greeting { font-size: 16px; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; }
@@ -1084,6 +1093,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
     display: flex !important; 
     align-items: center !important; 
     justify-content: center !important;
+    overflow: visible !important;
 }
 
 .loading-circle { 
@@ -1268,7 +1278,105 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
     font-size: 18px;
     animation: pulseClock 1s infinite alternate;
 }
-          </style>
+          
+/* === TYPOGRAPHY REFRESH: KEY HUB NEON STYLE (TEXT ONLY) === */
+body,
+body *:not(i):not([class*="fa-"]) {
+    font-family: 'Inter', Arial, sans-serif !important;
+    font-synthesis: none;
+}
+h1, h2, h3, h4, h5, h6,
+.logo-text,
+.section-title h2,
+.profile-name,
+.admin-panel h1,
+.admin-panel h2,
+.admin-panel h3,
+.admin-panel h4,
+.admin-panel .panel-title,
+.admin-panel .section-title,
+.admin-panel button,
+.admin-table th,
+.nav-item,
+.tab-btn,
+.store-text h4,
+.profile-badge,
+.modal-title,
+.modal-content h2,
+.modal-content h3,
+.admin-header,
+.admin-title,
+.dashboard-title {
+    font-family: 'Orbitron', 'Inter', sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.35px;
+}
+h1, h2, h3, h4, h5, h6,
+.section-title h2,
+.profile-name,
+.admin-panel h1,
+.admin-panel h2,
+.admin-panel h3,
+.admin-panel h4,
+.admin-title,
+.dashboard-title {
+    text-shadow: 0 0 14px rgba(0, 229, 255, 0.10);
+}
+button, input, select, textarea,
+label, .form-group label, .form-label,
+.admin-table td, .admin-table th {
+    font-family: 'Inter', Arial, sans-serif !important;
+}
+button, .btn, .tab-btn, .nav-item,
+.admin-panel button {
+    font-weight: 800 !important;
+    letter-spacing: 0.2px;
+}
+input, select, textarea {
+    font-weight: 600;
+}
+
+
+/* === KENZO TECH ORBIT / CARD DIVIDERS / LANGUAGE / MAINTENANCE === */
+.kz-logo-tech{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;isolation:isolate}
+.kz-logo-tech::before{content:"";position:absolute;inset:0px -8px;border:1.5px solid transparent;border-radius:18px;background:linear-gradient(110deg,rgba(6,182,212,.9),rgba(168,85,247,.95),rgba(6,182,212,.9)) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:kzOrbitGlow 4s linear infinite;pointer-events:none}
+.kz-logo-tech::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#67e8f9;box-shadow:0 0 8px #22d3ee,0 0 18px #a855f7;top:0;left:4px;animation:kzOrbitDot 3.2s linear infinite;pointer-events:none}
+@keyframes kzOrbitGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(6,182,212,.35));opacity:.65}50%{filter:drop-shadow(0 0 10px rgba(168,85,247,.85));opacity:1}}
+@keyframes kzOrbitDot{0%{transform:translate(0,0)}25%{transform:translate(220px,0)}50%{transform:translate(220px,34px)}75%{transform:translate(0,34px)}100%{transform:translate(0,0)}}
+.app-list-item .app-title{position:relative;padding-bottom:10px;margin-bottom:2px}
+.app-list-item .app-title::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.8),rgba(168,85,247,.8),transparent);box-shadow:0 0 7px rgba(56,189,248,.25)}
+.header-inner{min-height:62px;}
+.kz-logo-tech{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:5px 12px;white-space:nowrap;z-index:1}
+.kz-language-wrap{position:absolute;right:68px;top:50%;transform:translateY(-50%);z-index:30}
+.kz-language-button{height:40px;min-width:82px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;border:1px solid rgba(168,85,247,.75);background:linear-gradient(135deg,rgba(15,23,42,.98),rgba(30,20,55,.98));color:#e2e8f0;font-size:11px;font-weight:900;box-shadow:0 0 14px rgba(168,85,247,.2);cursor:pointer}
+.kz-language-button i{font-size:9px;color:#c4b5fd}
+.kz-language-button:active{transform:scale(.97)}
+.kz-language-menu{display:none;position:fixed;top:0;left:0;width:min(224px,calc(100vw - 24px));padding:7px;border:1px solid rgba(168,85,247,.75);border-radius:16px;background:linear-gradient(155deg,rgba(8,12,27,.995),rgba(20,10,38,.995));box-shadow:0 18px 55px rgba(0,0,0,.85),0 0 28px rgba(139,92,246,.32);backdrop-filter:blur(18px);z-index:2147483647;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;}
+.kz-language-menu.open{display:block;animation:kzMenuIn .18s ease-out}
+.kz-language-menu button{width:100%;min-height:47px;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border:0;border-radius:10px;background:transparent;color:#f8fafc;text-align:left;cursor:pointer}
+.kz-language-menu button+button{border-top:1px solid rgba(148,163,184,.13)}
+.kz-language-menu button:hover,.kz-language-menu button:focus{background:linear-gradient(90deg,rgba(6,182,212,.16),rgba(168,85,247,.2));outline:none}
+.kz-language-menu button span{font-size:20px}.kz-language-menu button b{font-size:11px;letter-spacing:.7px}.kz-language-menu button small{font-size:10px;color:#a5b4fc}
+@keyframes kzMenuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.header-inner{min-height:62px}.kz-logo-tech{padding:5px 8px;max-width:calc(100% - 174px)}.kz-logo-tech .logo-text{font-size:clamp(13px,3.7vw,17px)}.kz-language-wrap{right:62px}.kz-language-button{min-width:64px;height:38px;padding:0 7px;gap:5px;font-size:10px}}
+#google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+.goog-te-banner-frame,.goog-te-gadget,.goog-logo-link{display:none!important}body{top:0!important}
+.kz-maintenance-overlay{position:fixed;inset:0;z-index:100000;background:radial-gradient(circle at 50% 42%,rgba(55,10,17,.94),rgba(4,5,10,.99) 62%);display:none;align-items:center;justify-content:center;overflow:hidden;padding:24px;color:#fff;text-align:center}
+.kz-maintenance-overlay.active{display:flex}
+.kz-maintenance-content{position:relative;z-index:3;max-width:560px;width:100%;padding:30px 22px;border:1px solid rgba(239,68,68,.45);border-radius:24px;background:rgba(10,10,15,.76);box-shadow:0 0 35px rgba(239,68,68,.18),inset 0 0 24px rgba(239,68,68,.06);backdrop-filter:blur(10px)}
+.kz-maintenance-icon{font-size:54px;color:#ef4444;text-shadow:0 0 18px rgba(239,68,68,.8);animation:kzWarnPulse 1.2s ease-in-out infinite}
+.kz-maintenance-title{font-size:clamp(27px,6vw,42px);font-weight:1000;letter-spacing:2px;color:#fecaca;text-shadow:0 0 15px rgba(239,68,68,.7);margin:12px 0}
+.kz-maintenance-reason{font-size:15px;line-height:1.7;color:#e5e7eb;overflow-wrap:anywhere}
+.kz-maintenance-cables{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.kz-maintenance-cables::before,.kz-maintenance-cables::after{content:"";position:absolute;left:-25%;top:50%;width:150%;height:9px;border-radius:99px;background:repeating-linear-gradient(90deg,#7f1d1d 0 14px,#ef4444 14px 28px,#fecaca 28px 31px);box-shadow:0 0 12px #ef4444,0 0 30px rgba(239,68,68,.7);transform-origin:center}
+.kz-maintenance-cables::before{transform:rotate(28deg);animation:kzCableA 5s ease-in-out infinite alternate}
+.kz-maintenance-cables::after{transform:rotate(-28deg);animation:kzCableB 5s ease-in-out infinite alternate}
+@keyframes kzCableA{from{translate:-1% -8px}to{translate:1% 8px}}
+@keyframes kzCableB{from{translate:1% 8px}to{translate:-1% -8px}}
+@keyframes kzWarnPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.08);filter:brightness(1.5)}}
+@media(max-width:480px){.kz-maintenance-content{padding:25px 16px}}
+
+</style>
 </head>
 <body style="overflow: hidden;">
   <div id="loadingScreen" class="loading-screen">
@@ -1289,9 +1397,25 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
         <button class="btn-icon" onclick="openMenu()" style="position: absolute; left: 20px;"><i class="fa-solid fa-bars"></i></button>
         
         <!-- Logo nằm chính giữa -->
-        <div class="logo-text glitch" data-text="KENZO 健藏">
-            <span>KENZO</span><span class="text-gradient">健藏</span>
-            <svg class="verify-icon neon-glow" viewBox="0 0 22 22">...</svg>
+        <div class="kz-logo-tech">
+          <div class="logo-text glitch" data-text="KENZO 健藏">
+              <span>KENZO</span><span class="text-gradient">健藏</span>
+              <svg class="verify-icon neon-glow" viewBox="0 0 22 22">...</svg>
+          </div>
+        </div>
+
+        <!-- Bộ chọn ngôn ngữ KENZO dạng menu website -->
+        <div class="kz-language-wrap">
+          <button id="kzLanguageButton" class="kz-language-button" type="button" aria-label="Chọn ngôn ngữ" aria-expanded="false" onclick="toggleKzLanguageMenu(event)">
+            <span id="kzLanguageCurrentFlag">🇻🇳</span><span id="kzLanguageCurrentName">VI</span><i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div id="kzLanguageMenu" class="kz-language-menu" role="menu">
+            <button type="button" role="menuitem" onclick="selectKzLanguage('vi','🇻🇳','VIETNAM')"><span>🇻🇳</span><b>VIETNAM</b><small>Tiếng Việt</small></button>
+            <button type="button" role="menuitem" onclick="selectKzLanguage('th','🇹🇭','THAILAND')"><span>🇹🇭</span><b>THAILAND</b><small>ภาษาไทย</small></button>
+            <button type="button" role="menuitem" onclick="selectKzLanguage('zh-CN','🇨🇳','CHINA')"><span>🇨🇳</span><b>CHINA</b><small>中文</small></button>
+            <button type="button" role="menuitem" onclick="selectKzLanguage('id','🇮🇩','INDONESIA')"><span>🇮🇩</span><b>INDONESIA</b><small>Bahasa</small></button>
+            <button type="button" role="menuitem" onclick="selectKzLanguage('ja','🇯🇵','JAPAN')"><span>🇯🇵</span><b>JAPAN</b><small>日本語</small></button>
+          </div>
         </div>
 
         <!-- Nút Hộp Thư Phong Bì nằm bên phải -->
@@ -1335,11 +1459,25 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
         <div id="nav-history-buy" class="nav-item" onclick="switchView('history-buy')" style="color: #ec4899;"><i class="fa-solid fa-receipt"></i> <span>LỊCH SỬ MUA</span></div>
     </div>
 </div>
+<div id="google_translate_element" aria-hidden="true"></div>
+<div id="kzMaintenanceOverlay" class="kz-maintenance-overlay" aria-live="assertive">
+    <div class="kz-maintenance-cables"></div>
+    <div class="kz-maintenance-content">
+        <div class="kz-maintenance-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="kz-maintenance-title">SYSTEM MAINTENANCE</div>
+        <div style="font-weight:900;color:#ef4444;letter-spacing:3px;margin-bottom:14px;">⛔ KENZO 健藏 ⛔</div>
+        <div id="kzMaintenanceReason" class="kz-maintenance-reason">Website đang được bảo trì. Vui lòng quay lại sau.</div>
+        <div style="margin-top:22px;color:#fca5a5;font-size:11px;letter-spacing:2px;font-weight:800;">DANGER ZONE • ACCESS RESTRICTED</div>
+    </div>
+</div>
 <main>
     <div id="view-home" class="view active">
         <div class="profile-section">
             <div class="profile-avatar-box">
                 <div class="profile-ring"></div>
+                <div class="profile-orbit-tech" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
                 <img src="logokenzo.png" class="profile-avatar" alt="Avatar">
             </div>
             <div class="profile-badge">🎮 KENZO VIỆT NAM</div>
@@ -1418,6 +1556,19 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
 </div>
 <div id="view-admin" class="view">
     <h2 style="text-align: center; color: #ef4444; margin-bottom: 20px;">👑 TRANG QUẢN TRỊ VIÊN</h2>
+    <div class="admin-panel" style="border-color:#ef4444;box-shadow:0 0 18px rgba(239,68,68,.12);">
+        <h3 style="color:#fca5a5;margin-bottom:12px;"><i class="fa-solid fa-triangle-exclamation"></i> QUẢN LÝ TRẠNG THÁI BẢO TRÌ</h3>
+        <div id="adminMaintenanceStatus" style="font-size:13px;color:#94a3b8;margin-bottom:12px;">Đang tải trạng thái...</div>
+        <div class="form-group">
+            <label>Lý do bảo trì (có thể để trống)</label>
+            <input id="adminMaintenanceReason" class="form-input" type="text" maxlength="220" placeholder="VD: Nâng cấp hệ thống / Sửa lỗi / Bảo trì máy chủ...">
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-app-download" style="flex:1;min-width:145px;background:linear-gradient(135deg,#dc2626,#991b1b);" onclick="setKzMaintenance(true)"><i class="fa-solid fa-power-off"></i> BẬT BẢO TRÌ</button>
+            <button class="btn-app-download" style="flex:1;min-width:145px;background:linear-gradient(135deg,#059669,#047857);" onclick="setKzMaintenance(false)"><i class="fa-solid fa-circle-check"></i> TẮT BẢO TRÌ</button>
+        </div>
+        <p style="font-size:11px;color:#94a3b8;margin-top:10px;">Để trống lý do nếu muốn hiển thị thông báo bảo trì không kèm lý do. Admin vẫn có thể truy cập website khi bật bảo trì.</p>
+    </div>
     <div class="shop-grid-new" style="max-width: 100%; margin-bottom: 20px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
         <div style="background: var(--card-bg); border: 1px solid var(--blue); padding: 15px; border-radius: 16px; text-align: center;"><div style="font-size: 12px; color: var(--text-muted); margin-bottom: 5px;">Tổng User</div><div id="dashUsers" style="font-size: 22px; font-weight: 900; color: #38bdf8;">0</div></div>
         <div style="background: var(--card-bg); border: 1px solid var(--purple); padding: 15px; border-radius: 16px; text-align: center;"><div style="font-size: 12px; color: var(--text-muted); margin-bottom: 5px;">Tổng Game</div><div id="dashGames" style="font-size: 22px; font-weight: 900; color: #a855f7;">0</div></div>
@@ -2477,6 +2628,157 @@ let recentSearches = JSON.parse(localStorage.getItem('yj_searches')) || [];
 let isRegisterMode = false;
 let shopData = [], users = [], cardRequests = [], getkeyData = [], visits = [], broadcastMsg = null;
 let currentUser = null, currentUserId = localStorage.getItem('kenzo_currentUserId') || null;
+
+// === KENZO: GLOBAL MAINTENANCE MODE ===
+let kzMaintenanceData = { enabled: false, reason: '' };
+function isKzAdmin() {
+    return !!(currentUser && (currentUser.isAdmin === true || currentUser.username === 'dtn26' || currentUser.username === 'dtn11'));
+}
+function applyKzMaintenance() {
+    const overlay = document.getElementById('kzMaintenanceOverlay');
+    if (!overlay) return;
+    const blocked = kzMaintenanceData.enabled && !isKzAdmin();
+    overlay.classList.toggle('active', blocked);
+    document.body.style.overflow = blocked ? 'hidden' : '';
+    const reasonEl = document.getElementById('kzMaintenanceReason');
+    if (reasonEl) reasonEl.textContent = kzMaintenanceData.reason
+        ? 'LÝ DO: ' + kzMaintenanceData.reason
+        : 'Website hiện đang bảo trì hệ thống. Vui lòng quay lại sau nhé!';
+    const status = document.getElementById('adminMaintenanceStatus');
+    if (status) status.innerHTML = kzMaintenanceData.enabled
+        ? '<span style="color:#f87171;font-weight:900;">● ĐANG BẬT BẢO TRÌ</span>' + (kzMaintenanceData.reason ? ' — ' + escapeKzText(kzMaintenanceData.reason) : ' — Không hiển thị lý do')
+        : '<span style="color:#34d399;font-weight:900;">● WEBSITE ĐANG HOẠT ĐỘNG</span>';
+}
+function escapeKzText(value) {
+    return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+async function setKzMaintenance(enabled) {
+    if (!isKzAdmin()) return showToast('Chỉ Admin mới được thay đổi trạng thái bảo trì!');
+    const reason = (document.getElementById('adminMaintenanceReason')?.value || '').trim();
+    try {
+        await db.ref('siteSettings/maintenance').set({ enabled: !!enabled, reason: enabled ? reason : '', updatedAt: Date.now(), updatedBy: currentUser.username || currentUser.id });
+        showToast(enabled ? (reason ? 'Đã bật bảo trì kèm lý do!' : 'Đã bật bảo trì không kèm lý do!') : 'Đã tắt chế độ bảo trì!');
+    } catch (err) { showToast('Không thể cập nhật bảo trì: ' + err.message); }
+}
+db.ref('siteSettings/maintenance').on('value', snap => {
+    kzMaintenanceData = snap.val() || { enabled: false, reason: '' };
+    applyKzMaintenance();
+});
+
+// === KENZO CUSTOM LANGUAGE MENU ===
+const kzLanguageDisplay = {vi:['🇻🇳','VI'],th:['🇹🇭','TH'],'zh-CN':['🇨🇳','中文'],id:['🇮🇩','ID'],ja:['🇯🇵','日本']};
+function positionKzLanguageMenu(){
+    const menu=document.getElementById('kzLanguageMenu');
+    const button=document.getElementById('kzLanguageButton');
+    if(!menu||!button)return;
+    const r=button.getBoundingClientRect();
+    const margin=12, gap=9;
+    const width=Math.min(224,window.innerWidth-margin*2);
+    menu.style.width=width+'px';
+    let left=Math.min(Math.max(margin,r.right-width),window.innerWidth-width-margin);
+    const estimatedHeight=Math.min(menu.scrollHeight||270,window.innerHeight-margin*2);
+    let top=r.bottom+gap;
+    if(top+estimatedHeight>window.innerHeight-margin) top=Math.max(margin,r.top-gap-estimatedHeight);
+    menu.style.left=left+'px';
+    menu.style.top=top+'px';
+}
+function toggleKzLanguageMenu(event){
+    if(event) event.stopPropagation();
+    const menu=document.getElementById('kzLanguageMenu');
+    const button=document.getElementById('kzLanguageButton');
+    if(!menu||!button)return;
+    const opening=!menu.classList.contains('open');
+    if(opening){
+        // Move the menu to body so header/section stacking contexts cannot cover it.
+        if(menu.parentElement!==document.body) document.body.appendChild(menu);
+        menu.style.display='block';
+        positionKzLanguageMenu();
+        menu.classList.add('open');
+    }else{
+        menu.classList.remove('open');
+        menu.style.display='none';
+    }
+    button.setAttribute('aria-expanded',opening?'true':'false');
+}
+function closeKzLanguageMenu(){
+    const menu=document.getElementById('kzLanguageMenu');
+    const button=document.getElementById('kzLanguageButton');
+    if(menu){menu.classList.remove('open');menu.style.display='none';}
+    if(button)button.setAttribute('aria-expanded','false');
+}
+function selectKzLanguage(lang,flag,label){
+    const flagNode=document.getElementById('kzLanguageCurrentFlag');
+    const nameNode=document.getElementById('kzLanguageCurrentName');
+    if(flagNode)flagNode.textContent=flag;
+    if(nameNode)nameNode.textContent=label;
+    closeKzLanguageMenu();
+    changeKzLanguage(lang);
+}
+document.addEventListener('click',function(event){
+    const wrap=document.querySelector('.kz-language-wrap');
+    const menu=document.getElementById('kzLanguageMenu');
+    if(wrap&&!wrap.contains(event.target)&&menu&&!menu.contains(event.target))closeKzLanguageMenu();
+});
+document.addEventListener('keydown',function(event){if(event.key==='Escape')closeKzLanguageMenu();});
+window.addEventListener('resize',function(){const menu=document.getElementById('kzLanguageMenu');if(menu&&menu.classList.contains('open'))positionKzLanguageMenu();});
+window.addEventListener('scroll',function(){const menu=document.getElementById('kzLanguageMenu');if(menu&&menu.classList.contains('open'))positionKzLanguageMenu();},true);
+
+// === LANGUAGE SWITCHER: RELIABLE GOOGLE TRANSLATE INITIALIZATION ===
+const kzLanguageNames = { vi:'VIETNAM 🇻🇳', th:'THAILAND 🇹🇭', 'zh-CN':'CHINA 🇨🇳', id:'INDONESIA 🇮🇩', ja:'JAPAN 🇯🇵' };
+function setKzTranslateCookie(lang) {
+    // Use one host cookie only; duplicate host/domain cookies can conflict.
+    document.cookie = 'googtrans=/vi/' + lang + ';path=/;SameSite=Lax';
+}
+function applyKzGoogleLanguage(lang, attempt = 0) {
+    const allowed = ['vi','th','zh-CN','id','ja'];
+    if (!allowed.includes(lang)) lang = 'vi';
+    if (lang === 'vi') {
+        setKzTranslateCookie('vi');
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) { combo.value = 'vi'; combo.dispatchEvent(new Event('change', { bubbles: true })); }
+        return;
+    }
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+    }
+    // Google Translate loads asynchronously. Keep waiting instead of reloading
+    // before its language selector exists.
+    if (attempt < 120) window.setTimeout(() => applyKzGoogleLanguage(lang, attempt + 1), 250);
+    else console.warn('KENZO: Google Translate did not initialize. Check network/ad-blocker access to translate.google.com.');
+}
+function changeKzLanguage(lang) {
+    const allowed = ['vi','th','zh-CN','id','ja'];
+    if (!allowed.includes(lang)) lang = 'vi';
+    localStorage.setItem('kenzo_language', lang);
+    const display = kzLanguageDisplay[lang] || kzLanguageDisplay.vi;
+    const flagNode = document.getElementById('kzLanguageCurrentFlag');
+    const nameNode = document.getElementById('kzLanguageCurrentName');
+    if (flagNode) flagNode.textContent = display[0];
+    if (nameNode) nameNode.textContent = ({vi:'VIETNAM',th:'THAILAND','zh-CN':'CHINA',id:'INDONESIA',ja:'JAPAN'})[lang];
+    setKzTranslateCookie(lang);
+    applyKzGoogleLanguage(lang);
+}
+function googleTranslateElementInit() {
+    if (!(window.google && google.translate && google.translate.TranslateElement)) return;
+    new google.translate.TranslateElement({
+        pageLanguage: 'vi',
+        includedLanguages: 'vi,th,zh-CN,id,ja',
+        autoDisplay: false,
+        multilanguagePage: true
+    }, 'google_translate_element');
+    const saved = localStorage.getItem('kenzo_language') || 'vi';
+    const display = kzLanguageDisplay[saved] || kzLanguageDisplay.vi;
+    const flagNode = document.getElementById('kzLanguageCurrentFlag');
+    const nameNode = document.getElementById('kzLanguageCurrentName');
+    if (flagNode) flagNode.textContent = display[0];
+    if (nameNode) nameNode.textContent = ({vi:'VIETNAM',th:'THAILAND','zh-CN':'CHINA',id:'INDONESIA',ja:'JAPAN'})[saved] || 'VIETNAM';
+    // Apply only after Google has created its selector.
+    window.setTimeout(() => applyKzGoogleLanguage(saved), 500);
+}
+
 let purchaseHistoryRef = null;
 let currentEditType = '', currentEditId = '', userToLock = '';
 
@@ -2572,17 +2874,120 @@ db.ref('broadcast').on('value', (snap) => {
         }
     }
 });
-      function initTelegramApp() {
-    if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-        const tgUser = window.Telegram.WebApp.initDataUnsafe.user;
-        if (tgUser && currentUser) {
-            const displayName = ((tgUser.first_name || '') + ' ' + (tgUser.last_name || '')).trim();
-            const updates = { telegramId: tgUser.id, telegram: tgUser.username || '', displayName: displayName || currentUser.username };
-            if (tgUser.photo_url) updates.avatar = tgUser.photo_url;
-            db.ref('users/' + currentUser.id).update(updates);
+// === TELEGRAM MINI APP: TỰ NHẬN DIỆN VÀ ĐỒNG BỘ HỒ SƠ ===
+let telegramSessionListener = null;
+
+function attachUserSession(userKey) {
+    if (!userKey) return;
+    if (telegramSessionListener) {
+        telegramSessionListener.off();
+        telegramSessionListener = null;
+    }
+    currentUserId = String(userKey);
+    localStorage.setItem('kenzo_currentUserId', currentUserId);
+    telegramSessionListener = db.ref('users/' + currentUserId);
+    telegramSessionListener.on('value', (snap) => {
+        const userData = snap.val();
+        if (!userData) return;
+        if (userData.isLocked) {
+            showToast('Tài khoản của bạn đã bị khóa. Lý do: ' + (userData.lockReason || 'Vi phạm'));
+            currentUser = null;
+            currentUserId = null;
+            localStorage.removeItem('kenzo_currentUserId');
+            telegramSessionListener.off();
+            telegramSessionListener = null;
+            updateAuthUI();
+            return;
         }
+        currentUser = userData;
+        updateAuthUI();
+        if (document.getElementById('view-profile')?.classList.contains('active')) {
+            document.getElementById('editDisplayName').value = currentUser.displayName || currentUser.username || '';
+            document.getElementById('editBio').value = currentUser.bio || '';
+            document.getElementById('profileViewAvatar').src = currentUser.avatar || 'https://via.placeholder.com/150';
+        }
+    });
+}
+
+async function initTelegramApp() {
+    const tgApp = window.Telegram && window.Telegram.WebApp;
+    if (!tgApp) return;
+
+    try {
+        tgApp.ready();
+        tgApp.expand();
+        const tgUser = tgApp.initDataUnsafe && tgApp.initDataUnsafe.user;
+        if (!tgUser || !tgUser.id) return;
+
+        const telegramId = Number(tgUser.id);
+        const tgName = ((tgUser.first_name || '') + ' ' + (tgUser.last_name || '')).trim();
+        const tgUsername = tgUser.username || ('tg_' + telegramId);
+
+        // Ưu tiên tìm tài khoản đã được liên kết với Telegram ID.
+        const usersSnap = await db.ref('users').orderByChild('telegramId').equalTo(telegramId).once('value');
+        let matchedKey = null;
+        let matchedUser = null;
+        usersSnap.forEach(child => {
+            if (!matchedKey) {
+                matchedKey = child.key;
+                matchedUser = child.val();
+            }
+        });
+
+        // Tương thích dữ liệu cũ nếu Telegram ID từng được lưu dưới dạng chuỗi.
+        if (!matchedKey) {
+            const allUsersSnap = await db.ref('users').once('value');
+            allUsersSnap.forEach(child => {
+                const u = child.val();
+                if (!matchedKey && u && String(u.telegramId || '') === String(telegramId)) {
+                    matchedKey = child.key;
+                    matchedUser = u;
+                }
+            });
+        }
+
+        if (!matchedKey) {
+            // Chưa có hồ sơ Telegram: tạo hồ sơ riêng, không yêu cầu đăng nhập thủ công.
+            const allUsersSnap = await db.ref('users').once('value');
+            let maxId = 0;
+            allUsersSnap.forEach(child => {
+                const u = child.val();
+                const n = u && parseInt(u.id, 10);
+                if (Number.isFinite(n) && n > maxId) maxId = n;
+            });
+            const newId = String(maxId + 1).padStart(10, '0');
+            const newUser = {
+                id: newId,
+                username: tgUsername,
+                displayName: tgName || tgUsername,
+                bio: '',
+                telegramId: telegramId,
+                telegram: tgUser.username || '',
+                avatar: tgUser.photo_url || '',
+                coins: 0,
+                badgeType: 'citizen',
+                isTelegramUser: true,
+                device: navigator.userAgent,
+                createdAt: new Date().toLocaleString('vi-VN')
+            };
+            await db.ref('users/' + newId).set(newUser);
+            matchedKey = newId;
+            matchedUser = newUser;
+        } else {
+            // Chỉ bổ sung dữ liệu Telegram còn thiếu; giữ nguyên tên/ảnh do người dùng tự đặt.
+            const updates = {
+                telegramId: telegramId,
+                telegram: tgUser.username || matchedUser.telegram || ''
+            };
+            if (!matchedUser.displayName && tgName) updates.displayName = tgName;
+            if (!matchedUser.avatar && tgUser.photo_url) updates.avatar = tgUser.photo_url;
+            await db.ref('users/' + matchedKey).update(updates);
+        }
+
+        attachUserSession(matchedKey);
+    } catch (err) {
+        console.error('Telegram Mini App initialization error:', err);
+        showToast('Không thể tải hồ sơ Telegram. Vui lòng thử mở lại Mini App!');
     }
 }
 
@@ -2690,6 +3095,7 @@ function closeSupportModal() { document.getElementById('supportModal').classList
 function showSkeleton(id) { const g = document.getElementById(id); if(g) g.innerHTML = Array(2).fill(0).map(() => `<div class="skeleton-card"></div>`).join(''); }
 
 function updateAuthUI() {
+    applyKzMaintenance();
     const headerAuth = document.getElementById('headerAuth');
     if (currentUser) {
         const coins = Number((currentUser.coins || 0).toFixed(2));
@@ -2827,14 +3233,8 @@ function handleLogin() {
                 // ===================================
 
                 currentUserId = foundUser.id; currentUser = foundUser;
-                localStorage.setItem('kenzo_currentUserId', currentUserId);
+                attachUserSession(userKey);
                 updateAuthUI(); closeAuthModal(); showToast('Đăng nhập thành công!');
-                
-                // Kích hoạt nghe dữ liệu của riêng user này
-                db.ref('users/' + currentUserId).on('value', (snap) => {
-                    const userData = snap.val();
-                    if (userData) { currentUser = userData; if (typeof updateAuthUI === 'function') updateAuthUI(); }
-                });
             } else { 
                 showToast('Sai tài khoản hoặc mật khẩu!'); 
             }
@@ -2843,7 +3243,9 @@ function handleLogin() {
   }
 
 function logout(e) {
-    if(e) e.stopPropagation(); currentUser = null; currentUserId = null;
+    if(e) e.stopPropagation();
+    if (telegramSessionListener) { telegramSessionListener.off(); telegramSessionListener = null; }
+    currentUser = null; currentUserId = null;
     localStorage.removeItem('kenzo_currentUserId');
     if (purchaseHistoryRef) { purchaseHistoryRef.off(); purchaseHistoryRef = null; }
     updateAuthUI(); showToast('Đã đăng xuất!');
@@ -4292,5 +4694,6 @@ function guardAdminFn(permKey, fn) {
 })();
 
 </script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
