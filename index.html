@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="vi" class="notranslate" translate="no">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google" content="notranslate">
     <title>KENZO 健藏 - Kho Ứng Dụng & Studio</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -2789,8 +2788,31 @@ function changeKzLanguage(lang) {
     const nameNode = document.getElementById('kzLanguageCurrentName');
     if (flagNode) flagNode.textContent = display[0];
     if (nameNode) nameNode.textContent = ({vi:'VIETNAM',th:'THAILAND','zh-CN':'CHINA',id:'INDONESIA',ja:'JAPAN'})[lang];
+
+    // Bỏ chặn dịch (nếu còn sót) để Google Translate hoạt động được
+    document.documentElement.classList.remove('notranslate');
+    document.documentElement.removeAttribute('translate');
+    const metaNo = document.querySelector('meta[name="google"][content="notranslate"]');
+    if (metaNo) metaNo.remove();
+
     setKzTranslateCookie(lang);
     applyKzGoogleLanguage(lang);
+
+    // Khi chọn lại Tiếng Việt: cố gắng đưa trang về bản gốc
+    if (lang === 'vi') {
+        try {
+            // Xóa cookie dịch
+            document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+            document.cookie = 'googtrans=/vi/vi;path=/;SameSite=Lax';
+            const combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+                combo.value = '';
+                combo.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            // Một số trình duyệt cần reload nhẹ để bỏ bản dịch
+            // Không reload tự động để tránh khó chịu — user F5 nếu cần
+        } catch (e) {}
+    }
 }
 function googleTranslateElementInit() {
     if (!(window.google && google.translate && google.translate.TranslateElement)) return;
