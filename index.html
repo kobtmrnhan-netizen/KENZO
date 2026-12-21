@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="notranslate" translate="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
     <title>KENZO 健藏 - Kho Ứng Dụng & Studio</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1359,8 +1360,38 @@ input, select, textarea {
 .kz-language-menu button span{font-size:20px}.kz-language-menu button b{font-size:11px;letter-spacing:.7px}.kz-language-menu button small{font-size:10px;color:#a5b4fc}
 @keyframes kzMenuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:480px){.header-inner{min-height:62px}.kz-logo-tech{padding:5px 8px;max-width:calc(100% - 174px)}.kz-logo-tech .logo-text{font-size:clamp(13px,3.7vw,17px)}.kz-language-wrap{right:62px}.kz-language-button{min-width:64px;height:38px;padding:0 7px;gap:5px;font-size:10px}}
-#google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
-.goog-te-banner-frame,.goog-te-gadget,.goog-logo-link{display:none!important}body{top:0!important}
+/* === ẨN TOÀN BỘ GOOGLE TRANSLATE UI (banner + like + popup) === */
+#google_translate_element{
+    position:absolute!important;width:1px!important;height:1px!important;
+    overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;
+    left:-9999px!important;top:-9999px!important;opacity:0!important;pointer-events:none!important;
+}
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+.goog-te-menu-frame,
+.goog-te-menu-value,
+.goog-te-gadget,
+.goog-te-gadget-simple,
+.goog-logo-link,
+.goog-te-spinner-pos,
+iframe.goog-te-banner-frame,
+iframe.goog-te-menu-frame,
+iframe[src*="translate.google"],
+.skiptranslate,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-text-highlight,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-aZ2wEe,
+.goog-te-ftab-float,
+.goog-te-ftab{
+    display:none!important;visibility:hidden!important;opacity:0!important;
+    height:0!important;width:0!important;max-height:0!important;overflow:hidden!important;
+    pointer-events:none!important;position:absolute!important;left:-9999px!important;top:-9999px!important;z-index:-1!important;
+}
+body{top:0!important;position:static!important}
+html.translated-ltr,html.translated-rtl{margin-top:0!important}
 .kz-maintenance-overlay{position:fixed;inset:0;z-index:100000;background:radial-gradient(circle at 50% 42%,rgba(55,10,17,.94),rgba(4,5,10,.99) 62%);display:none;align-items:center;justify-content:center;overflow:hidden;padding:24px;color:#fff;text-align:center}
 .kz-maintenance-overlay.active{display:flex}
 .kz-maintenance-content{position:relative;z-index:3;max-width:560px;width:100%;padding:30px 22px;border:1px solid rgba(239,68,68,.45);border-radius:24px;background:rgba(10,10,15,.76);box-shadow:0 0 35px rgba(239,68,68,.18),inset 0 0 24px rgba(239,68,68,.06);backdrop-filter:blur(10px)}
