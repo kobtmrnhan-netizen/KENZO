@@ -1359,6 +1359,118 @@ input, select, textarea {
 .kz-language-menu button span{font-size:20px}.kz-language-menu button b{font-size:11px;letter-spacing:.7px}.kz-language-menu button small{font-size:10px;color:#a5b4fc}
 @keyframes kzMenuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:480px){.header-inner{min-height:62px}.kz-logo-tech{padding:5px 8px;max-width:calc(100% - 174px)}.kz-logo-tech .logo-text{font-size:clamp(13px,3.7vw,17px)}.kz-language-wrap{right:62px}.kz-language-button{min-width:64px;height:38px;padding:0 7px;gap:5px;font-size:10px}}
+
+/* === ĐỔI HÌNH NỀN TRANG CHỦ === */
+#kzBgVideo{
+    position:fixed;inset:0;width:100%;height:100%;
+    object-fit:cover;z-index:0;pointer-events:none;
+    display:none;opacity:0;transition:opacity .45s ease;
+    /* Giảm lag: GPU layer, không bắt sự kiện */
+    transform:translateZ(0);will-change:opacity;
+    background:#000;
+}
+#kzBgVideo.active{display:block;opacity:1}
+#kzBgVideoOverlay{
+    position:fixed;inset:0;z-index:0;pointer-events:none;display:none;
+    background:linear-gradient(180deg,rgba(7,9,14,.55) 0%,rgba(7,9,14,.72) 45%,rgba(7,9,14,.88) 100%);
+}
+#kzBgVideoOverlay.active{display:block}
+body.kz-bg-video .marquee-container,
+body.kz-bg-video header.glass,
+body.kz-bg-video main,
+body.kz-bg-video .clock-widget{
+    position:relative;z-index:2;
+}
+body.kz-bg-video{background:transparent!important}
+#kzBgBtn{position:absolute;left:68px;z-index:40}
+@media(max-width:480px){#kzBgBtn{left:62px}}
+/* Gợi ý mini cạnh nút đổi nền — tự ẩn sau 2s */
+.kz-bg-tip{
+    position:absolute;left:116px;top:50%;transform:translateY(-50%);
+    z-index:45;pointer-events:none;
+    max-width:min(200px,calc(100vw - 140px));
+    padding:7px 11px;border-radius:12px;
+    background:linear-gradient(135deg,rgba(124,58,237,.95),rgba(79,70,229,.95));
+    color:#fff;font-size:11px;font-weight:800;line-height:1.35;
+    box-shadow:0 8px 22px rgba(91,33,182,.45),0 0 0 1px rgba(255,255,255,.12);
+    opacity:0;visibility:hidden;
+    transition:opacity .35s ease,visibility .35s ease,transform .35s ease;
+    white-space:nowrap;
+}
+.kz-bg-tip.show{opacity:1;visibility:visible}
+.kz-bg-tip::before{
+    content:'';position:absolute;left:-5px;top:50%;transform:translateY(-50%);
+    border:6px solid transparent;border-right-color:rgba(124,58,237,.95);
+}
+@media(max-width:480px){
+    .kz-bg-tip{left:108px;font-size:10px;padding:6px 9px;white-space:normal;max-width:140px}
+}
+/* Khi đang chờ video: nền đen full, không lộ khoảng trống xấu */
+body.kz-bg-waiting{
+    background:#000!important;
+}
+body.kz-bg-waiting #kzBgVideoOverlay{
+    display:block;background:#000;
+}
+.kz-bg-panel{
+    display:none;position:fixed;z-index:2147483000;
+    width:min(300px,calc(100vw - 24px));
+    padding:12px;
+    border-radius:18px;
+    border:1px solid rgba(168,85,247,.55);
+    background:linear-gradient(160deg,rgba(8,12,27,.98),rgba(20,10,38,.98));
+    box-shadow:0 18px 50px rgba(0,0,0,.75),0 0 24px rgba(139,92,246,.28);
+    backdrop-filter:blur(16px);
+    animation:kzMenuIn .18s ease-out;
+}
+.kz-bg-panel.open{display:block}
+.kz-bg-panel h4{
+    margin:0 0 10px 0;font-size:13px;font-weight:900;color:#e9d5ff;
+    letter-spacing:.4px;display:flex;align-items:center;gap:8px;
+}
+.kz-bg-option{
+    width:100%;text-align:left;padding:12px 12px;margin-bottom:8px;
+    border-radius:14px;border:1px solid rgba(148,163,184,.2);
+    background:rgba(15,23,42,.75);color:#f1f5f9;cursor:pointer;
+    display:flex;align-items:center;gap:12px;transition:.2s;
+}
+.kz-bg-option:hover{border-color:rgba(168,85,247,.7);background:rgba(139,92,246,.14)}
+.kz-bg-option.active{
+    border-color:rgba(16,185,129,.7);
+    background:rgba(16,185,129,.12);
+    box-shadow:0 0 0 1px rgba(16,185,129,.25);
+}
+.kz-bg-option .kz-bg-ico{
+    width:40px;height:40px;border-radius:12px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+}
+.kz-bg-option b{display:block;font-size:13px;font-weight:800}
+.kz-bg-option small{display:block;font-size:11px;color:#94a3b8;margin-top:2px}
+.kz-bg-video-box{
+    margin-top:4px;padding:10px;border-radius:14px;
+    border:1px dashed rgba(168,85,247,.35);
+    background:rgba(15,23,42,.55);
+}
+.kz-bg-video-box label{display:block;font-size:11px;font-weight:700;color:#c4b5fd;margin-bottom:6px}
+.kz-bg-video-box input{
+    width:100%;padding:10px 12px;border-radius:10px;
+    border:1px solid rgba(148,163,184,.25);background:#0b1220;color:#e2e8f0;
+    font-size:12px;outline:none;
+}
+.kz-bg-video-box input:focus{border-color:#a855f7}
+.kz-bg-video-actions{display:flex;gap:8px;margin-top:8px}
+.kz-bg-video-actions button{
+    flex:1;padding:9px 10px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;
+}
+.kz-bg-apply{
+    background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;border:none;
+}
+.kz-bg-clear{
+    background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.35);
+}
+.kz-bg-hint{font-size:10px;color:#64748b;margin-top:8px;line-height:1.45}
+
 /* === ẨN TOÀN BỘ GOOGLE TRANSLATE UI (banner + like + popup) === */
 #google_translate_element{
     position:absolute!important;width:1px!important;height:1px!important;
@@ -1409,6 +1521,32 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
 </style>
 </head>
 <body style="overflow: hidden;">
+  <!-- Lớp nền video (chỉ load khi chọn chế độ video) -->
+  <video id="kzBgVideo" muted loop playsinline preload="none" disablePictureInPicture></video>
+  <div id="kzBgVideoOverlay" aria-hidden="true"></div>
+
+  <!-- Panel chọn hình nền -->
+  <div id="kzBgPanel" class="kz-bg-panel" role="dialog" aria-label="Chọn hình nền">
+    <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Hình nền trang chủ</h4>
+    <button type="button" class="kz-bg-option active" id="kzBgOptDefault" onclick="setKzBackground('default')">
+      <span class="kz-bg-ico">🌑</span>
+      <span><b>Mặc định</b><small>Nền tối hiện tại — nhẹ, không lag</small></span>
+    </button>
+    <button type="button" class="kz-bg-option" id="kzBgOptVideo" onclick="setKzBackground('video')">
+      <span class="kz-bg-ico">🎬</span>
+      <span><b>Nền video</b><small>Video loop phía sau giao diện</small></span>
+    </button>
+    <div class="kz-bg-video-box">
+      <label for="kzBgVideoUrl"><i class="fa-solid fa-link"></i> Link video nền (mp4 / webm)</label>
+      <input id="kzBgVideoUrl" type="url" placeholder="https://.../nen.mp4" autocomplete="off" spellcheck="false">
+      <div class="kz-bg-video-actions">
+        <button type="button" class="kz-bg-apply" onclick="applyKzBgVideoUrl()"><i class="fa-solid fa-check"></i> Áp dụng</button>
+        <button type="button" class="kz-bg-clear" onclick="clearKzBgVideoUrl()"><i class="fa-solid fa-trash"></i> Xóa</button>
+      </div>
+      <p class="kz-bg-hint">Nên dùng file mp4 nhẹ (&lt; 15MB), độ phân giải 720p. Link trực tiếp tới file video (không phải trang YouTube).</p>
+    </div>
+  </div>
+
   <div id="loadingScreen" class="loading-screen">
     <video id="loadingVideo" preload="auto" autoplay muted loop playsinline></video>
     <div class="loading-circle"><img src="logokenzo.png" alt="Logo"></div>
@@ -1425,6 +1563,12 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
     <div class="header-inner" style="position: relative; justify-content: center;">
         <!-- Nút Menu 3 gạch nằm bên trái -->
         <button class="btn-icon" onclick="openMenu()" style="position: absolute; left: 20px;"><i class="fa-solid fa-bars"></i></button>
+
+        <!-- Nút đổi hình nền (kế menu 3 gạch) -->
+        <button id="kzBgBtn" class="btn-icon" type="button" title="Đổi hình nền" aria-label="Đổi hình nền" onclick="toggleKzBgPanel(event)">
+            <i class="fa-solid fa-image"></i>
+        </button>
+        <div id="kzBgTip" class="kz-bg-tip" aria-hidden="true">Bạn có thể đổi hình nền ✨</div>
         
         <!-- Logo nằm chính giữa -->
         <div class="kz-logo-tech">
@@ -1516,7 +1660,7 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
                 KENZO
                 <svg class="verify-icon neon-glow" viewBox="0 0 22 22" style="width: 28px; height: 28px;"><path fill="url(#brandGrad)" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"/><text x="11" y="14.5" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="8.5px" text-anchor="middle" letter-spacing="-0.5px">KZ</text></svg>
             </div>
-            <div class="profile-welcome">Welcome to kenzospace.pages.dev ❤️</div>
+            <div class="profile-welcome">Welcome to kenzo-livid.vercel.app ❤️</div>
           <!-- KHU VỰC NÚT MẠNG XÃ HỘI -->
 <div class="social-buttons-container">
     <a href="https://t.me/sktw10chinh" target="_blank" class="social-pill-btn">
@@ -1575,7 +1719,7 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
             <div class="confirm-icon" style="background: rgba(239,68,68,0.15); color: #ef4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-triangle-exclamation"></i></div>
             <div class="confirm-title" style="color: #ef4444;">Có Lỗi Xảy Ra?</div>
             <div class="confirm-desc">Nếu bạn gặp lỗi trong quá trình nạp thẻ, hãy liên hệ ngay Admin qua Telegram để được hỗ trợ nhanh nhất.</div>
-            <a href="https://t.me/DTN_207" target="_blank" class="btn-app-download" style="width: 100%; text-decoration: none; display: flex; justify-content: center; padding: 12px; background: linear-gradient(135deg, #06b6d4, #3b82f6); border-radius: 10px; font-weight: bold; margin-top: 15px; gap: 8px;"><i class="fa-brands fa-telegram" style="margin-top: 3px;"></i> Nhắn Tin </a>
+            <a href="https://t.me/DTN_207" target="_blank" class="btn-app-download" style="width: 100%; text-decoration: none; display: flex; justify-content: center; padding: 12px; background: linear-gradient(135deg, #06b6d4, #3b82f6); border-radius: 10px; font-weight: bold; margin-top: 15px; gap: 8px;"><i class="fa-brands fa-telegram" style="margin-top: 3px;"></i> Nhắn Tin @DTN_207</a>
             <button class="btn-confirm-cancel" style="width: 100%; margin-top: 10px;" onclick="closeSupportModal()">Đóng</button>
         </div>
     </div>
@@ -1946,18 +2090,18 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
             <div class="king-card">
                 <div class="flex items-center" style="gap: 15px; margin-bottom: 15px;">
                     <!-- Đổi logo: thay src="logoad7.png" -->
-                    <img src="adminvu.png" class="avatar" style="object-fit: cover; border: 2px solid #10b981;">
+                    <img src="logoad7.png" class="avatar" style="object-fit: cover; border: 2px solid #10b981;">
                     <div>
                         <span class="king-badge" style="color: #f59e0b;">🛡️ ADMIN</span>
                         <!-- Đổi tên -->
-                        <h3 class="king-name">VŨ ĐẸP ZAI
+                        <h3 class="king-name">TÊN ADMIN 1
                             <svg class="verify-icon" viewBox="0 0 22 22" title="Tích xanh lá">
                                 <path fill="#10b981" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"/>
                                 <path fill="#ffffff" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"/>
                             </svg>
                         </h3>
                         <!-- Đổi @ -->
-                        <p style="font-size: 12px; color: var(--text-muted);">@Vuxdepzai36 (telegram)</p>
+                        <p style="font-size: 12px; color: var(--text-muted);">@username1</p>
                     </div>
                 </div>
                 <div style="margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1974,18 +2118,18 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
             <div class="king-card">
                 <div class="flex items-center" style="gap: 15px; margin-bottom: 15px;">
                     <!-- Đổi logo: thay src="logoad8.png" -->
-                    <img src="logokobt.png" class="avatar" style="object-fit: cover; border: 2px solid #a855f7;">
+                    <img src="logoad8.png" class="avatar" style="object-fit: cover; border: 2px solid #a855f7;">
                     <div>
                         <span class="king-badge" style="color: #f59e0b;">🛡️ ADMIN</span>
                         <!-- Đổi tên -->
-                        <h3 class="king-name">SU ĐẸP TRAII
+                        <h3 class="king-name">TÊN ADMIN 2
                             <svg class="verify-icon neon-glow" viewBox="0 0 22 22" title="Tích tím">
                                 <path fill="#a855f7" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"/>
                                 <path fill="#ffffff" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"/>
                             </svg>
                         </h3>
                         <!-- Đổi @ -->
-                        <p style="font-size: 12px; color: var(--text-muted);">@S_Kawail (telegram)</p>
+                        <p style="font-size: 12px; color: var(--text-muted);">@username2</p>
                     </div>
                 </div>
                 <div style="margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1997,6 +2141,75 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
                     <span class="tag tag-blue">MODS' INCOME</span>
                 </div>
             </div>
+
+            <!-- ===== KZ STAFF — Tích bí ngô cam (điền tên / logo / @) ===== -->
+            <div class="king-card">
+                <div class="flex items-center" style="gap: 15px; margin-bottom: 15px;">
+                    <!-- Đổi logo: thay src="logostaff.png" -->
+                    <img src="bingo.png" class="avatar" style="object-fit: cover; border: 2px solid #fb923c; box-shadow: 0 0 14px rgba(251,146,60,0.45);">
+                    <div>
+                        <span class="king-badge" style="color: #fb923c;">🎃 KZ STAFF</span>
+                        <!-- Đổi tên -->
+                        <h3 class="king-name">BÍ NGÔ
+                            <!-- Tích bí ngô cam -->
+                            <svg class="verify-icon" viewBox="0 0 64 64" width="22" height="22" style="margin-left:4px; vertical-align:middle; filter: drop-shadow(0 0 6px rgba(251,146,60,0.9)); animation: kzPumpkinGlow 1.8s ease-in-out infinite alternate;" title="Tích bí ngô">
+                                <defs>
+                                    <linearGradient id="kzPumpkinBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#fdba74"/>
+                                        <stop offset="45%" stop-color="#f97316"/>
+                                        <stop offset="100%" stop-color="#ea580c"/>
+                                    </linearGradient>
+                                    <linearGradient id="kzPumpkinStem" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#86efac"/>
+                                        <stop offset="100%" stop-color="#16a34a"/>
+                                    </linearGradient>
+                                    <radialGradient id="kzPumpkinShine" cx="35%" cy="30%" r="55%">
+                                        <stop offset="0%" stop-color="#ffedd5" stop-opacity="0.85"/>
+                                        <stop offset="55%" stop-color="#fb923c" stop-opacity="0.15"/>
+                                        <stop offset="100%" stop-color="#c2410c" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- Thân bí -->
+                                <ellipse cx="32" cy="36" rx="22" ry="20" fill="url(#kzPumpkinBody)"/>
+                                <ellipse cx="32" cy="36" rx="22" ry="20" fill="url(#kzPumpkinShine)"/>
+                                <!-- Các múi bí -->
+                                <path d="M32 16 C28 28 28 44 32 56 C36 44 36 28 32 16Z" fill="none" stroke="#c2410c" stroke-width="1.4" opacity="0.55"/>
+                                <path d="M22 20 C20 30 20 44 24 54" fill="none" stroke="#9a3412" stroke-width="1.2" opacity="0.4"/>
+                                <path d="M42 20 C44 30 44 44 40 54" fill="none" stroke="#9a3412" stroke-width="1.2" opacity="0.4"/>
+                                <!-- Cuống -->
+                                <path d="M30 16 Q32 8 36 10 Q34 14 32 16Z" fill="url(#kzPumpkinStem)"/>
+                                <rect x="30.5" y="12" width="3.2" height="7" rx="1.2" fill="#15803d"/>
+                                <!-- Mắt & miệng Halloween dễ thương -->
+                                <polygon points="24,32 28,32 26,36" fill="#1c1917"/>
+                                <polygon points="36,32 40,32 38,36" fill="#1c1917"/>
+                                <path d="M24 44 Q32 50 40 44 Q32 47 24 44Z" fill="#1c1917"/>
+                                <!-- Viền sáng -->
+                                <ellipse cx="32" cy="36" rx="22" ry="20" fill="none" stroke="#fdba74" stroke-width="1.2" opacity="0.65"/>
+                            </svg>
+                        </h3>
+                        <!-- Đổi @ -->
+                        <p style="font-size: 12px; color: var(--text-muted);">@bingokzvn (telegram)</p>
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span style="font-size: 11px; font-weight: 900; color: #fb923c;">🎃 KZ STAFF</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Nhân viên kỹ thuật Kenzo Studio — phụ trách code &amp; hỗ trợ dự án.</p>
+                <div class="flex" style="gap: 8px; flex-wrap: wrap;">
+                    <span class="tag" style="color:#38bdf8;border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.12);">PYTHON</span>
+                    <span class="tag" style="color:#f97316;border-color:rgba(249,115,22,.35);background:rgba(249,115,22,.12);">HTML</span>
+                    <span class="tag" style="color:#a78bfa;border-color:rgba(167,139,250,.35);background:rgba(167,139,250,.12);">CSS</span>
+                    <span class="tag" style="color:#facc15;border-color:rgba(250,204,21,.35);background:rgba(250,204,21,.12);">JAVASCRIPT</span>
+                    <span class="tag" style="color:#34d399;border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.12);">NHÂN VIÊN</span>
+                    <span class="tag" style="color:#f472b6;border-color:rgba(244,114,182,.35);background:rgba(244,114,182,.12);">CODE</span>
+                </div>
+            </div>
+            <style>
+                @keyframes kzPumpkinGlow {
+                    0% { filter: drop-shadow(0 0 4px rgba(251,146,60,0.55)); transform: scale(1); }
+                    100% { filter: drop-shadow(0 0 10px rgba(249,115,22,0.95)); transform: scale(1.06); }
+                }
+            </style>
 
         </div>
     </div>
@@ -2320,7 +2533,7 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
         <div class="confirm-icon" style="background: rgba(239,68,68,0.15); color: #ef4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-headset"></i></div>
         <div class="confirm-title" style="color: #ef4444;">Hỗ Trợ & Đàm Phán</div>
         <div class="confirm-desc" style="font-size: 14px; line-height: 1.6;">
-            Nếu Có Lỗi Hoặc Muốn Đàm Phán Với support Website Thì Hãy Liên Hệ Telegram <a href="https://t.me/DTN_207" target="_blank" style="color: #06b6d4; font-weight: bold; text-decoration: underline;">t.me/DTN_207</a>. Cảm Ơn!
+            Nếu Có Lỗi Hoặc Muốn Đàm Phán Với Chủ Website Thì Hãy Liên Hệ Telegram <a href="https://t.me/DTN_207" target="_blank" style="color: #06b6d4; font-weight: bold; text-decoration: underline;">t.me/DTN_207</a>. Cảm Ơn!
         </div>
         <div class="confirm-actions">
             <a href="https://t.me/DTN_207" target="_blank" class="btn-app-download" style="flex: 1; text-align: center; background: linear-gradient(135deg, #06b6d4, #3b82f6); text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
@@ -3162,7 +3375,255 @@ window.onload = () => {
     // 🔥 QUAN TRỌNG: Phải có 2 dòng này thì đồng hồ và nhạc mới chạy!
     initClock(); 
     initAutoPlayMusic();
+    initKzBackground();
 };
+
+/* ===== ĐỔI HÌNH NỀN TRANG CHỦ (default / video) ===== */
+const KZ_BG_MODE_KEY = 'kenzo_bg_mode';
+const KZ_BG_VIDEO_KEY = 'kenzo_bg_video_url';
+/* Bạn có thể gắn sẵn 1 link video mặc định ở đây (để trống nếu tự nhập trong panel) */
+const KZ_DEFAULT_VIDEO_URL = 'nen1.mp4';
+let _kzBgLoadTimer = null;
+
+function showKzBgTip() {
+    const tip = document.getElementById('kzBgTip');
+    if (!tip) return;
+    // Mỗi lần vào web đều hiện, ẩn sau 2 giây
+    tip.classList.add('show');
+    tip.setAttribute('aria-hidden', 'false');
+    setTimeout(function () {
+        tip.classList.remove('show');
+        tip.setAttribute('aria-hidden', 'true');
+    }, 2000);
+}
+
+function toggleKzBgPanel(e) {
+    if (e) e.stopPropagation();
+    const panel = document.getElementById('kzBgPanel');
+    const btn = document.getElementById('kzBgBtn');
+    if (!panel || !btn) return;
+    const open = !panel.classList.contains('open');
+    if (open) {
+        positionKzBgPanel();
+        panel.classList.add('open');
+        const input = document.getElementById('kzBgVideoUrl');
+        if (input) {
+            input.value = localStorage.getItem(KZ_BG_VIDEO_KEY) || KZ_DEFAULT_VIDEO_URL || input.value || '';
+        }
+    } else {
+        panel.classList.remove('open');
+    }
+}
+
+function positionKzBgPanel() {
+    const panel = document.getElementById('kzBgPanel');
+    const btn = document.getElementById('kzBgBtn');
+    if (!panel || !btn) return;
+    const r = btn.getBoundingClientRect();
+    const pad = 10;
+    let top = r.bottom + 8;
+    let left = r.left;
+    const pw = Math.min(300, window.innerWidth - 24);
+    if (left + pw > window.innerWidth - pad) left = window.innerWidth - pw - pad;
+    if (left < pad) left = pad;
+    if (top + 320 > window.innerHeight) top = Math.max(pad, r.top - 8 - 280);
+    panel.style.top = top + 'px';
+    panel.style.left = left + 'px';
+}
+
+function closeKzBgPanel() {
+    const panel = document.getElementById('kzBgPanel');
+    if (panel) panel.classList.remove('open');
+}
+
+function updateKzBgOptionUI(mode) {
+    const d = document.getElementById('kzBgOptDefault');
+    const v = document.getElementById('kzBgOptVideo');
+    if (d) d.classList.toggle('active', mode === 'default');
+    if (v) v.classList.toggle('active', mode === 'video');
+}
+
+function stopKzBgVideo() {
+    if (_kzBgLoadTimer) { clearTimeout(_kzBgLoadTimer); _kzBgLoadTimer = null; }
+    const video = document.getElementById('kzBgVideo');
+    const overlay = document.getElementById('kzBgVideoOverlay');
+    if (video) {
+        try { video.pause(); } catch (e) {}
+        video.classList.remove('active');
+        video.onloadeddata = null;
+        video.onerror = null;
+        video.onended = null;
+        video.removeAttribute('src');
+        try { video.load(); } catch (e) {}
+    }
+    if (overlay) overlay.classList.remove('active');
+    document.body.classList.remove('kz-bg-video', 'kz-bg-waiting');
+}
+
+function playKzBgVideo(url) {
+    const video = document.getElementById('kzBgVideo');
+    const overlay = document.getElementById('kzBgVideoOverlay');
+    if (!video || !url) return false;
+
+    if (_kzBgLoadTimer) { clearTimeout(_kzBgLoadTimer); _kzBgLoadTimer = null; }
+
+    // Đang load: full đen cho đẹp, chưa hiện video
+    document.body.classList.add('kz-bg-waiting');
+    document.body.classList.remove('kz-bg-video');
+    video.classList.remove('active');
+    if (overlay) overlay.classList.add('active');
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('loop', '');
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+
+    const tryPlay = function () {
+        const p = video.play();
+        if (p && typeof p.then === 'function') {
+            p.catch(function () {});
+        }
+    };
+
+    const revealVideo = function () {
+        if (_kzBgLoadTimer) { clearTimeout(_kzBgLoadTimer); _kzBgLoadTimer = null; }
+        document.body.classList.remove('kz-bg-waiting');
+        document.body.classList.add('kz-bg-video');
+        video.classList.add('active');
+        if (overlay) overlay.classList.add('active');
+        tryPlay();
+    };
+
+    // Lặp lại khi hết (thêm listener phòng trình duyệt bỏ loop)
+    video.onended = function () {
+        try {
+            video.currentTime = 0;
+            tryPlay();
+        } catch (e) {}
+    };
+
+    video.onerror = function () {
+        // Lỗi load: giữ nền đen, không để khung video xấu
+        document.body.classList.add('kz-bg-waiting');
+        document.body.classList.remove('kz-bg-video');
+        video.classList.remove('active');
+        if (typeof showToast === 'function') showToast('Không tải được video nền — đang dùng nền đen');
+    };
+
+    video.onloadeddata = revealVideo;
+    video.oncanplay = revealVideo;
+
+    if (video.getAttribute('src') !== url) {
+        video.setAttribute('src', url);
+        video.load();
+    } else if (video.readyState >= 2) {
+        revealVideo();
+    }
+
+    // Nếu load quá chậm: vẫn giữ full đen (đã set kz-bg-waiting), không lộ nền lỗi
+    _kzBgLoadTimer = setTimeout(function () {
+        if (!video.classList.contains('active')) {
+            document.body.classList.add('kz-bg-waiting');
+        }
+    }, 1200);
+
+    return true;
+}
+
+/** Lưu lựa chọn rồi reload trang để áp dụng sạch */
+function kzBgSaveAndReload(mode) {
+    localStorage.setItem(KZ_BG_MODE_KEY, mode);
+    try {
+        sessionStorage.setItem('kenzo_bg_reloading', '1');
+    } catch (e) {}
+    window.location.reload();
+}
+
+function setKzBackground(mode) {
+    const allowed = mode === 'video' ? 'video' : 'default';
+    const current = localStorage.getItem(KZ_BG_MODE_KEY) || 'default';
+
+    if (allowed === 'video') {
+        const url = (localStorage.getItem(KZ_BG_VIDEO_KEY) || KZ_DEFAULT_VIDEO_URL || '').trim();
+        if (!url) {
+            updateKzBgOptionUI(current);
+            if (typeof showToast === 'function') showToast('Hãy dán link video rồi bấm Áp dụng');
+            const input = document.getElementById('kzBgVideoUrl');
+            if (input) input.focus();
+            return;
+        }
+    }
+
+    // Đã cùng chế độ thì không reload thừa
+    if (allowed === current && allowed === 'default') {
+        stopKzBgVideo();
+        updateKzBgOptionUI('default');
+        closeKzBgPanel();
+        return;
+    }
+
+    closeKzBgPanel();
+    kzBgSaveAndReload(allowed);
+}
+
+function applyKzBgVideoUrl() {
+    const input = document.getElementById('kzBgVideoUrl');
+    const url = (input && input.value ? input.value : '').trim();
+    if (!url) {
+        if (typeof showToast === 'function') showToast('Nhập link video trước');
+        return;
+    }
+    if (!/^https?:\/\//i.test(url)) {
+        if (typeof showToast === 'function') showToast('Link phải bắt đầu bằng http:// hoặc https://');
+        return;
+    }
+    localStorage.setItem(KZ_BG_VIDEO_KEY, url);
+    closeKzBgPanel();
+    kzBgSaveAndReload('video');
+}
+
+function clearKzBgVideoUrl() {
+    localStorage.removeItem(KZ_BG_VIDEO_KEY);
+    const input = document.getElementById('kzBgVideoUrl');
+    if (input) input.value = '';
+    closeKzBgPanel();
+    kzBgSaveAndReload('default');
+}
+
+function initKzBackground() {
+    const input = document.getElementById('kzBgVideoUrl');
+    const savedUrl = localStorage.getItem(KZ_BG_VIDEO_KEY) || KZ_DEFAULT_VIDEO_URL || '';
+    if (input) input.value = savedUrl;
+
+    const mode = localStorage.getItem(KZ_BG_MODE_KEY) || 'default';
+    updateKzBgOptionUI(mode);
+
+    if (mode === 'video' && savedUrl) {
+        // Chờ loading screen xong một chút rồi bật video; lúc chờ = nền đen
+        document.body.classList.add('kz-bg-waiting');
+        setTimeout(function () { playKzBgVideo(savedUrl); }, 500);
+    } else {
+        stopKzBgVideo();
+    }
+
+    // Gợi ý mini: mỗi lần vào web, hiện 2 giây rồi tắt
+    setTimeout(showKzBgTip, 400);
+
+    document.addEventListener('click', function (ev) {
+        const panel = document.getElementById('kzBgPanel');
+        const btn = document.getElementById('kzBgBtn');
+        if (!panel || !panel.classList.contains('open')) return;
+        if (panel.contains(ev.target) || (btn && btn.contains(ev.target))) return;
+        closeKzBgPanel();
+    });
+    window.addEventListener('resize', function () {
+        const panel = document.getElementById('kzBgPanel');
+        if (panel && panel.classList.contains('open')) positionKzBgPanel();
+    });
+}
   
 function initGetKey() {
     const list = document.getElementById('getkeyList'); if(!list) return;
