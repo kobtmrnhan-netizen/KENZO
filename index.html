@@ -1471,6 +1471,130 @@ body.kz-bg-waiting #kzBgVideoOverlay{
 }
 .kz-bg-hint{font-size:10px;color:#64748b;margin-top:8px;line-height:1.45}
 
+
+/* Intro đổi nền */
+.kz-bg-intro{
+  position:fixed;inset:0;z-index:200000;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(3,5,12,.72);backdrop-filter:blur(8px);padding:18px;
+}
+.kz-bg-intro.show{display:flex}
+.kz-bg-intro-card{
+  width:min(360px,100%);padding:22px 18px 16px;border-radius:20px;text-align:center;
+  background:linear-gradient(160deg,rgba(15,23,42,.98),rgba(30,10,50,.98));
+  border:1px solid rgba(168,85,247,.55);
+  box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 30px rgba(139,92,246,.25);
+}
+.kz-bg-intro-ico{font-size:36px;margin-bottom:8px}
+.kz-bg-intro-card h3{margin:0 0 8px;font-size:16px;font-weight:900;color:#f3e8ff;letter-spacing:.5px}
+.kz-bg-intro-card p{margin:0 0 16px;font-size:13px;color:#94a3b8;line-height:1.5}
+.kz-bg-intro-actions{display:flex;flex-direction:column;gap:8px}
+.kz-bg-intro-actions button{
+  width:100%;padding:11px 12px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;border:1px solid transparent;
+}
+.kz-bg-intro-guide{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff}
+.kz-bg-intro-close{background:rgba(148,163,184,.12);color:#e2e8f0;border-color:rgba(148,163,184,.3)!important}
+.kz-bg-intro-forever{background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.35)!important}
+/* Guide pointer — canh giữa dưới nút đổi nền */
+.kz-bg-guide-pointer{
+  position:fixed;z-index:200001;display:none;flex-direction:column;align-items:center;
+  pointer-events:none;
+  transform:translateX(-50%);
+  margin:0;padding:0;
+}
+.kz-bg-guide-pointer.show{display:flex}
+.kz-bg-guide-arrow{
+  font-size:32px;line-height:1;
+  filter:drop-shadow(0 0 10px rgba(251,146,60,.95));
+  animation:kzGuideBounce 1s ease-in-out infinite;
+}
+.kz-bg-guide-label{
+  margin-top:6px;padding:6px 12px;border-radius:10px;font-size:11px;font-weight:800;color:#fff;
+  white-space:nowrap;
+  background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 8px 20px rgba(234,88,12,.45)
+}
+@keyframes kzGuideBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* Toggle trong suốt (không phải nền riêng) */
+.kz-bg-clear-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:10px;padding:10px 12px;border-radius:12px;
+  background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.12);
+}
+.kz-bg-clear-info{display:flex;align-items:center;gap:10px;min-width:0}
+.kz-bg-clear-info .kz-bg-ico{font-size:18px;flex-shrink:0}
+.kz-bg-clear-info b{display:block;font-size:13px;color:#f1f5f9}
+.kz-bg-clear-info small{display:block;font-size:11px;color:#94a3b8;line-height:1.3}
+.kz-bg-clear-toggle{
+  position:relative;width:48px;height:28px;border-radius:999px;flex-shrink:0;
+  background:rgba(71,85,105,.85);border:1px solid rgba(148,163,184,.35);
+  transition:background .2s,border-color .2s;padding:0;cursor:pointer;
+}
+.kz-bg-clear-toggle.on{
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  border-color:rgba(167,139,250,.7);
+  box-shadow:0 0 12px rgba(124,58,237,.45);
+}
+.kz-bg-clear-knob{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);
+  transition:transform .2s;
+}
+.kz-bg-clear-toggle.on .kz-bg-clear-knob{transform:translateX(20px)}
+/* Loading chậm: full đen, không lộ video nửa chừng */
+body.kz-bg-waiting{
+  background:#000!important;
+}
+body.kz-bg-waiting #kzBgVideo{
+  opacity:0!important;visibility:hidden!important;
+}
+body.kz-bg-waiting #kzBgVideoOverlay{
+  display:block!important;
+  background:#000!important;
+  opacity:1!important;
+}
+
+/* Transparent UI mode */
+body.kz-bg-clear .glass,
+body.kz-bg-clear .clock-widget,
+body.kz-bg-clear .app-list-item,
+body.kz-bg-clear .king-card,
+body.kz-bg-clear .profile-stats,
+body.kz-bg-clear .social-pill-btn,
+body.kz-bg-clear .tab-btn,
+body.kz-bg-clear .marquee-container,
+body.kz-bg-clear .drawer-panel,
+body.kz-bg-clear .kz-bg-panel{
+  background:rgba(15,23,42,.28)!important;
+  backdrop-filter:blur(8px)!important;
+}
+body.kz-bg-clear .app-list-item,
+body.kz-bg-clear .king-card,
+body.kz-bg-clear .clock-widget,
+body.kz-bg-clear .social-pill-btn,
+body.kz-bg-clear .tab-btn{
+  border-color:rgba(255,255,255,.28)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.25)!important;
+}
+body.kz-bg-clear #kzBgVideoOverlay{
+  background:linear-gradient(180deg,rgba(7,9,14,.18) 0%,rgba(7,9,14,.28) 55%,rgba(7,9,14,.4) 100%)!important;
+}
+/* Halloween click FX */
+.kz-hallow-fx{
+  position:fixed;pointer-events:none;z-index:199999;font-size:22px;
+  animation:kzHallowFloat 2s ease-out forwards;
+  filter:drop-shadow(0 0 8px rgba(251,146,60,.7));
+  user-select:none;
+}
+@keyframes kzHallowFloat{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-20deg)}
+  15%{opacity:1;transform:translate(-50%,-60%) scale(1.15) rotate(8deg)}
+  100%{opacity:0;transform:translate(-50%,-140%) scale(.7) rotate(25deg)}
+}
+
 /* === ẨN TOÀN BỘ GOOGLE TRANSLATE UI (banner + like + popup) === */
 #google_translate_element{
     position:absolute!important;width:1px!important;height:1px!important;
@@ -1528,23 +1652,45 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
   <!-- Panel chọn hình nền -->
   <div id="kzBgPanel" class="kz-bg-panel" role="dialog" aria-label="Chọn hình nền">
     <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Hình nền trang chủ</h4>
-    <button type="button" class="kz-bg-option active" id="kzBgOptDefault" onclick="setKzBackground('default')">
-      <span class="kz-bg-ico">🌑</span>
-      <span><b>Mặc định</b><small>Nền tối hiện tại — nhẹ, không lag</small></span>
+    <button type="button" class="kz-bg-option" id="kzBgOptPurple" onclick="setKzBackground('purple')">
+      <span class="kz-bg-ico">💜</span>
+      <span><b>Nền tím</b><small>Nền tối tím hiện tại — nhẹ</small></span>
     </button>
-    <button type="button" class="kz-bg-option" id="kzBgOptVideo" onclick="setKzBackground('video')">
+    <button type="button" class="kz-bg-option active" id="kzBgOptVideo1" onclick="setKzBackground('video1')">
       <span class="kz-bg-ico">🎬</span>
-      <span><b>Nền video</b><small>Video loop phía sau giao diện</small></span>
+      <span><b>Nền video 1</b><small>Video mặc định (nen1.mp4)</small></span>
     </button>
-    <div class="kz-bg-video-box">
-      <label for="kzBgVideoUrl"><i class="fa-solid fa-link"></i> Link video nền (mp4 / webm)</label>
-      <input id="kzBgVideoUrl" type="url" placeholder="https://.../nen.mp4" autocomplete="off" spellcheck="false">
-      <div class="kz-bg-video-actions">
-        <button type="button" class="kz-bg-apply" onclick="applyKzBgVideoUrl()"><i class="fa-solid fa-check"></i> Áp dụng</button>
-        <button type="button" class="kz-bg-clear" onclick="clearKzBgVideoUrl()"><i class="fa-solid fa-trash"></i> Xóa</button>
+    <button type="button" class="kz-bg-option" id="kzBgOptVideo2" onclick="setKzBackground('video2')">
+      <span class="kz-bg-ico">🎥</span>
+      <span><b>Nền video 2</b><small>Video thứ hai (nen2.mp4)</small></span>
+    </button>
+    <div class="kz-bg-clear-row" id="kzBgClearRow">
+      <div class="kz-bg-clear-info">
+        <span class="kz-bg-ico">🪟</span>
+        <span><b>Trong suốt</b><small>Bật/tắt cho mọi nền video — mặc định Bật</small></span>
       </div>
-      <p class="kz-bg-hint">Nên dùng file mp4 nhẹ (&lt; 15MB), độ phân giải 720p. Link trực tiếp tới file video (không phải trang YouTube).</p>
+      <button type="button" id="kzBgClearToggle" class="kz-bg-clear-toggle on" onclick="toggleKzBgClear()" aria-pressed="true" title="Bật/tắt trong suốt">
+        <span class="kz-bg-clear-knob"></span>
+      </button>
     </div>
+  </div>
+
+  <!-- Modal gợi ý đổi nền khi vào web -->
+  <div id="kzBgIntro" class="kz-bg-intro" aria-hidden="true">
+    <div class="kz-bg-intro-card">
+      <div class="kz-bg-intro-ico">🎨</div>
+      <h3>BẠN CÓ THỂ THAY ĐỔI NỀN</h3>
+      <p>Bấm nút hình ảnh cạnh menu để đổi nền tím / video. Chế độ trong suốt mặc định Bật.</p>
+      <div class="kz-bg-intro-actions">
+        <button type="button" class="kz-bg-intro-guide" onclick="kzBgIntroGuide()"><i class="fa-solid fa-hand-pointer"></i> HƯỚNG DẪN</button>
+        <button type="button" class="kz-bg-intro-close" onclick="kzBgIntroClose(false)">Đóng</button>
+        <button type="button" class="kz-bg-intro-forever" onclick="kzBgIntroClose(true)">Đóng vĩnh viễn</button>
+      </div>
+    </div>
+  </div>
+  <div id="kzBgGuidePointer" class="kz-bg-guide-pointer" aria-hidden="true">
+    <div class="kz-bg-guide-arrow">👆</div>
+    <div class="kz-bg-guide-label">Bấm vào đây để đổi nền</div>
   </div>
 
   <div id="loadingScreen" class="loading-screen">
@@ -1568,7 +1714,6 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
         <button id="kzBgBtn" class="btn-icon" type="button" title="Đổi hình nền" aria-label="Đổi hình nền" onclick="toggleKzBgPanel(event)">
             <i class="fa-solid fa-image"></i>
         </button>
-        <div id="kzBgTip" class="kz-bg-tip" aria-hidden="true">Bạn có thể đổi hình nền ✨</div>
         
         <!-- Logo nằm chính giữa -->
         <div class="kz-logo-tech">
@@ -1628,9 +1773,6 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
         <div id="nav-studio" class="nav-item" onclick="switchView('studio')"><i class="fa-solid fa-crown"></i> <span>Studio</span></div>
         <hr style="border: none; border-top: 1px solid var(--border); margin: 10px 0;">
         <div id="nav-getkey" class="nav-item" onclick="switchView('getkey')" style="color: #f59e0b;"><i class="fa-solid fa-key"></i> <span>GETKEY</span></div>
-        <div id="nav-shop" class="nav-item" onclick="switchView('shop')" style="color: #38bdf8;"><i class="fa-solid fa-cart-shopping"></i> <span>MUA HÀNG</span></div>
-        <div id="nav-napthe" class="nav-item" onclick="switchView('napthe')" style="color: #10b981;"><i class="fa-solid fa-wallet"></i> <span>NẠP XU</span></div>
-        <div id="nav-history-buy" class="nav-item" onclick="switchView('history-buy')" style="color: #ec4899;"><i class="fa-solid fa-receipt"></i> <span>LỊCH SỬ MUA</span></div>
     </div>
 </div>
 <div id="google_translate_element" aria-hidden="true"></div>
@@ -1675,11 +1817,6 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
                 <div class="stat-item" style="border-left: 1px solid var(--border); border-right: 1px solid var(--border); padding: 0 20px;"><div class="stat-value">#1 🏆</div><div class="stat-label">Top 1</div></div>
                 <div class="stat-item"><div class="stat-value"><i class="fa-brands fa-apple"></i> & <i class="fa-brands fa-android" style="color: #10b981;"></i></div><div class="stat-label">iOS & Android</div></div>
             </div>
-            <div class="store-btn" onclick="switchView('shop')">
-                <div class="store-icon"><i class="fa-solid fa-bag-shopping"></i></div>
-                <div class="store-text"><h4>MUA HÀNG</h4><p>UY TÍN LÀM NÊN THƯƠNG HIỆU</p></div>
-                <i class="fa-solid fa-chevron-right" style="color: rgba(255,255,255,0.5);"></i>
-            </div>
         </div>
         <div class="section-title"><div class="tag"><i class="fa-solid fa-gamepad"></i> TẢI GAME</div><h2>Game Mods</h2></div>
         <div class="tabs">
@@ -1696,11 +1833,11 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
     <h2 style="margin-bottom: 20px; font-size: 24px; color: var(--text); text-align: center;">🔑 KHO KEY MIỄN PHÍ</h2>
     <div id="getkeyList" class="shop-grid-new"></div>
 </div>
-<div id="view-shop" class="view">
+<div id="view-shop" class="view" style="display:none!important" hidden>
     <h2 style="text-align: center; color: var(--text); margin-bottom: 30px;">🛒 CỬA HÀNG KENZO</h2>
     <div class="shop-grid-new" id="shopList"></div>
 </div>
-<div id="view-napthe" class="view">
+<div id="view-napthe" class="view" style="display:none!important" hidden>
     <div class="app-list-item" style="max-width: 450px; margin: 0 auto; padding: 25px;">
         <h2 style="text-align: center; color: #10b981; margin-bottom: 20px;">💳 NẠP THẺ CÀO</h2>
         <div class="form-group"><label>Nhà mạng</label><select id="cardType" class="form-input"><option value="Viettel">Viettel</option></select></div>
@@ -1724,7 +1861,7 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
         </div>
     </div>
 </div>
-<div id="view-history-buy" class="view">
+<div id="view-history-buy" class="view" style="display:none!important" hidden>
     <h2 style="margin-bottom: 20px; font-size: 24px; color: var(--text); text-align: center;">🧾 LỊCH SỬ MUA HÀNG</h2>
     <div id="purchaseHistoryList" style="max-width: 600px; margin: 0 auto;"></div>
 </div>
@@ -2605,7 +2742,7 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
 </div>
 
 <div id="musicBtn" class="music-player" onclick="toggleMusic()" title="Bật/Tắt nhạc nền"><i id="musicIcon" class="fa-solid fa-compact-disc"></i></div>
-<audio id="bgMusic" loop><source src="https://www.image2url.com/r2/default/files/1793936785502-9c704d47-0aeb-4e5b-b0d5-4a247fb205c6.mp3" type="audio/mpeg"></audio>
+<audio id="bgMusic" loop><source src="https://basepic.com/wdZvR7RF/music.mp4" type="audio/mpeg"></audio>
 <div id="kzToastContainer"></div>
 <script>
   // === ĐỔI TÊN FILE VIDEO LOADING Ở ĐÂY ===
@@ -3376,25 +3513,48 @@ window.onload = () => {
     initClock(); 
     initAutoPlayMusic();
     initKzBackground();
+    initKzHalloweenClicks();
+    setTimeout(hideRemovedShopAdminPanels, 800);
 };
 
-/* ===== ĐỔI HÌNH NỀN TRANG CHỦ (default / video) ===== */
+/* ===== ĐỔI HÌNH NỀN TRANG CHỦ (không reload) ===== */
 const KZ_BG_MODE_KEY = 'kenzo_bg_mode';
-const KZ_BG_VIDEO_KEY = 'kenzo_bg_video_url';
-/* Bạn có thể gắn sẵn 1 link video mặc định ở đây (để trống nếu tự nhập trong panel) */
-const KZ_DEFAULT_VIDEO_URL = 'nen1.mp4';
+const KZ_BG_CLEAR_KEY = 'kenzo_bg_clear'; /* '1' = bật, '0' = tắt — mặc định bật */
+const KZ_BG_INTRO_FOREVER = 'kenzo_bg_intro_forever';
+const KZ_VIDEO_1 = 'nen1.mp4';
+const KZ_VIDEO_2 = 'nen2.mp4';
 let _kzBgLoadTimer = null;
+let _kzBgLastVideoUrl = '';
 
-function showKzBgTip() {
-    const tip = document.getElementById('kzBgTip');
-    if (!tip) return;
-    // Mỗi lần vào web đều hiện, ẩn sau 2 giây
-    tip.classList.add('show');
-    tip.setAttribute('aria-hidden', 'false');
-    setTimeout(function () {
-        tip.classList.remove('show');
-        tip.setAttribute('aria-hidden', 'true');
-    }, 2000);
+function isKzBgClearOn() {
+    // Mặc định BẬT; chỉ tắt khi user đã chọn tắt
+    const v = localStorage.getItem(KZ_BG_CLEAR_KEY);
+    if (v === null || v === undefined || v === '') return true;
+    return v !== '0';
+}
+
+function applyKzBgClearClass() {
+    const mode = localStorage.getItem(KZ_BG_MODE_KEY) || 'video1';
+    // Trong suốt chỉ có ý nghĩa khi đang dùng nền video
+    if (isKzBgClearOn() && (mode === 'video1' || mode === 'video2')) {
+        document.body.classList.add('kz-bg-clear');
+    } else {
+        document.body.classList.remove('kz-bg-clear');
+    }
+    const t = document.getElementById('kzBgClearToggle');
+    if (t) {
+        t.classList.toggle('on', isKzBgClearOn());
+        t.setAttribute('aria-pressed', isKzBgClearOn() ? 'true' : 'false');
+    }
+}
+
+function toggleKzBgClear() {
+    const next = isKzBgClearOn() ? '0' : '1';
+    localStorage.setItem(KZ_BG_CLEAR_KEY, next);
+    applyKzBgClearClass();
+    if (typeof showToast === 'function') {
+        showToast(next === '1' ? 'Đã bật trong suốt' : 'Đã tắt trong suốt');
+    }
 }
 
 function toggleKzBgPanel(e) {
@@ -3402,14 +3562,10 @@ function toggleKzBgPanel(e) {
     const panel = document.getElementById('kzBgPanel');
     const btn = document.getElementById('kzBgBtn');
     if (!panel || !btn) return;
-    const open = !panel.classList.contains('open');
-    if (open) {
+    if (!panel.classList.contains('open')) {
         positionKzBgPanel();
         panel.classList.add('open');
-        const input = document.getElementById('kzBgVideoUrl');
-        if (input) {
-            input.value = localStorage.getItem(KZ_BG_VIDEO_KEY) || KZ_DEFAULT_VIDEO_URL || input.value || '';
-        }
+        applyKzBgClearClass();
     } else {
         panel.classList.remove('open');
     }
@@ -3426,7 +3582,7 @@ function positionKzBgPanel() {
     const pw = Math.min(300, window.innerWidth - 24);
     if (left + pw > window.innerWidth - pad) left = window.innerWidth - pw - pad;
     if (left < pad) left = pad;
-    if (top + 320 > window.innerHeight) top = Math.max(pad, r.top - 8 - 280);
+    if (top + 360 > window.innerHeight) top = Math.max(pad, r.top - 8 - 300);
     panel.style.top = top + 'px';
     panel.style.left = left + 'px';
 }
@@ -3437,10 +3593,16 @@ function closeKzBgPanel() {
 }
 
 function updateKzBgOptionUI(mode) {
-    const d = document.getElementById('kzBgOptDefault');
-    const v = document.getElementById('kzBgOptVideo');
-    if (d) d.classList.toggle('active', mode === 'default');
-    if (v) v.classList.toggle('active', mode === 'video');
+    const map = {
+        purple: 'kzBgOptPurple',
+        video1: 'kzBgOptVideo1',
+        video2: 'kzBgOptVideo2'
+    };
+    Object.keys(map).forEach(function (k) {
+        const el = document.getElementById(map[k]);
+        if (el) el.classList.toggle('active', k === mode);
+    });
+    applyKzBgClearClass();
 }
 
 function stopKzBgVideo() {
@@ -3451,13 +3613,17 @@ function stopKzBgVideo() {
         try { video.pause(); } catch (e) {}
         video.classList.remove('active');
         video.onloadeddata = null;
+        video.oncanplay = null;
         video.onerror = null;
         video.onended = null;
         video.removeAttribute('src');
         try { video.load(); } catch (e) {}
+        _kzBgLastVideoUrl = '';
     }
     if (overlay) overlay.classList.remove('active');
     document.body.classList.remove('kz-bg-video', 'kz-bg-waiting');
+    // Không đụng class clear ở đây — applyKzBgClearClass xử lý theo mode
+    applyKzBgClearClass();
 }
 
 function playKzBgVideo(url) {
@@ -3467,11 +3633,15 @@ function playKzBgVideo(url) {
 
     if (_kzBgLoadTimer) { clearTimeout(_kzBgLoadTimer); _kzBgLoadTimer = null; }
 
-    // Đang load: full đen cho đẹp, chưa hiện video
+    // Loading chậm / chưa kịp: full đen, ẩn video để không xấu
     document.body.classList.add('kz-bg-waiting');
     document.body.classList.remove('kz-bg-video');
     video.classList.remove('active');
-    if (overlay) overlay.classList.add('active');
+    if (overlay) {
+        overlay.classList.add('active');
+        overlay.style.background = '#000';
+    }
+    applyKzBgClearClass();
 
     video.muted = true;
     video.defaultMuted = true;
@@ -3483,9 +3653,7 @@ function playKzBgVideo(url) {
 
     const tryPlay = function () {
         const p = video.play();
-        if (p && typeof p.then === 'function') {
-            p.catch(function () {});
-        }
+        if (p && typeof p.then === 'function') p.catch(function () {});
     };
 
     const revealVideo = function () {
@@ -3493,124 +3661,170 @@ function playKzBgVideo(url) {
         document.body.classList.remove('kz-bg-waiting');
         document.body.classList.add('kz-bg-video');
         video.classList.add('active');
-        if (overlay) overlay.classList.add('active');
+        if (overlay) {
+            overlay.classList.add('active');
+            overlay.style.background = '';
+        }
+        applyKzBgClearClass();
         tryPlay();
     };
 
-    // Lặp lại khi hết (thêm listener phòng trình duyệt bỏ loop)
     video.onended = function () {
-        try {
-            video.currentTime = 0;
-            tryPlay();
-        } catch (e) {}
+        try { video.currentTime = 0; tryPlay(); } catch (e) {}
     };
-
     video.onerror = function () {
-        // Lỗi load: giữ nền đen, không để khung video xấu
+        // Lỗi: giữ full đen
         document.body.classList.add('kz-bg-waiting');
         document.body.classList.remove('kz-bg-video');
         video.classList.remove('active');
-        if (typeof showToast === 'function') showToast('Không tải được video nền — đang dùng nền đen');
+        if (overlay) {
+            overlay.classList.add('active');
+            overlay.style.background = '#000';
+        }
     };
-
     video.onloadeddata = revealVideo;
     video.oncanplay = revealVideo;
 
-    if (video.getAttribute('src') !== url) {
+    if (_kzBgLastVideoUrl !== url || video.getAttribute('src') !== url) {
+        _kzBgLastVideoUrl = url;
         video.setAttribute('src', url);
         video.load();
     } else if (video.readyState >= 2) {
         revealVideo();
     }
 
-    // Nếu load quá chậm: vẫn giữ full đen (đã set kz-bg-waiting), không lộ nền lỗi
+    // Nếu sau 1.2s vẫn chưa sẵn sàng → chắc chắn full đen
     _kzBgLoadTimer = setTimeout(function () {
         if (!video.classList.contains('active')) {
             document.body.classList.add('kz-bg-waiting');
+            video.classList.remove('active');
+            if (overlay) {
+                overlay.classList.add('active');
+                overlay.style.background = '#000';
+            }
         }
     }, 1200);
-
     return true;
 }
 
-/** Lưu lựa chọn rồi reload trang để áp dụng sạch */
-function kzBgSaveAndReload(mode) {
-    localStorage.setItem(KZ_BG_MODE_KEY, mode);
-    try {
-        sessionStorage.setItem('kenzo_bg_reloading', '1');
-    } catch (e) {}
-    window.location.reload();
-}
-
+/** mode: purple | video1 | video2 — trong suốt là toggle riêng */
 function setKzBackground(mode) {
-    const allowed = mode === 'video' ? 'video' : 'default';
-    const current = localStorage.getItem(KZ_BG_MODE_KEY) || 'default';
+    const allowed = ['purple', 'video1', 'video2'];
+    if (allowed.indexOf(mode) < 0) mode = 'video1';
+    // Map legacy
+    if (mode === 'default') mode = 'purple';
+    if (mode === 'video' || mode === 'clear') mode = 'video1';
 
-    if (allowed === 'video') {
-        const url = (localStorage.getItem(KZ_BG_VIDEO_KEY) || KZ_DEFAULT_VIDEO_URL || '').trim();
-        if (!url) {
-            updateKzBgOptionUI(current);
-            if (typeof showToast === 'function') showToast('Hãy dán link video rồi bấm Áp dụng');
-            const input = document.getElementById('kzBgVideoUrl');
-            if (input) input.focus();
-            return;
-        }
-    }
+    localStorage.setItem(KZ_BG_MODE_KEY, mode);
+    updateKzBgOptionUI(mode);
 
-    // Đã cùng chế độ thì không reload thừa
-    if (allowed === current && allowed === 'default') {
+    if (mode === 'purple') {
         stopKzBgVideo();
-        updateKzBgOptionUI('default');
+        document.body.style.background = '';
+        if (typeof showToast === 'function') showToast('Nền tím');
         closeKzBgPanel();
         return;
     }
 
-    closeKzBgPanel();
-    kzBgSaveAndReload(allowed);
-}
-
-function applyKzBgVideoUrl() {
-    const input = document.getElementById('kzBgVideoUrl');
-    const url = (input && input.value ? input.value : '').trim();
-    if (!url) {
-        if (typeof showToast === 'function') showToast('Nhập link video trước');
+    if (mode === 'video1') {
+        localStorage.setItem('kenzo_bg_last_video', 'video1');
+        playKzBgVideo(KZ_VIDEO_1);
+        if (typeof showToast === 'function') showToast('Nền video 1');
+        closeKzBgPanel();
         return;
     }
-    if (!/^https?:\/\//i.test(url)) {
-        if (typeof showToast === 'function') showToast('Link phải bắt đầu bằng http:// hoặc https://');
+
+    if (mode === 'video2') {
+        localStorage.setItem('kenzo_bg_last_video', 'video2');
+        playKzBgVideo(KZ_VIDEO_2);
+        if (typeof showToast === 'function') showToast('Nền video 2');
+        closeKzBgPanel();
         return;
     }
-    localStorage.setItem(KZ_BG_VIDEO_KEY, url);
-    closeKzBgPanel();
-    kzBgSaveAndReload('video');
 }
 
-function clearKzBgVideoUrl() {
-    localStorage.removeItem(KZ_BG_VIDEO_KEY);
-    const input = document.getElementById('kzBgVideoUrl');
-    if (input) input.value = '';
-    closeKzBgPanel();
-    kzBgSaveAndReload('default');
+function showKzBgIntro() {
+    if (localStorage.getItem(KZ_BG_INTRO_FOREVER) === '1') return;
+    const el = document.getElementById('kzBgIntro');
+    if (!el) return;
+    el.classList.add('show');
+    el.setAttribute('aria-hidden', 'false');
+}
+
+function kzBgIntroClose(forever) {
+    const el = document.getElementById('kzBgIntro');
+    if (el) {
+        el.classList.remove('show');
+        el.setAttribute('aria-hidden', 'true');
+    }
+    hideKzBgGuide();
+    if (forever) localStorage.setItem(KZ_BG_INTRO_FOREVER, '1');
+}
+
+function positionKzBgGuidePointer() {
+    const btn = document.getElementById('kzBgBtn');
+    const ptr = document.getElementById('kzBgGuidePointer');
+    if (!btn || !ptr) return;
+    const r = btn.getBoundingClientRect();
+    ptr.style.left = (r.left + r.width / 2) + 'px';
+    ptr.style.top = (r.bottom + 6) + 'px';
+    ptr.style.transform = 'translateX(-50%)';
+}
+
+function kzBgIntroGuide() {
+    const intro = document.getElementById('kzBgIntro');
+    if (intro) {
+        intro.classList.remove('show');
+        intro.setAttribute('aria-hidden', 'true');
+    }
+    const btn = document.getElementById('kzBgBtn');
+    const ptr = document.getElementById('kzBgGuidePointer');
+    if (!btn || !ptr) return;
+    positionKzBgGuidePointer();
+    ptr.classList.add('show');
+    ptr.setAttribute('aria-hidden', 'false');
+    btn.style.outline = '3px solid rgba(249,115,22,.95)';
+    btn.style.boxShadow = '0 0 0 3px rgba(249,115,22,.85), 0 0 22px rgba(249,115,22,.55)';
+    setTimeout(function () {
+        hideKzBgGuide();
+        btn.style.outline = '';
+        btn.style.boxShadow = '';
+    }, 4500);
+}
+
+function hideKzBgGuide() {
+    const ptr = document.getElementById('kzBgGuidePointer');
+    if (ptr) {
+        ptr.classList.remove('show');
+        ptr.setAttribute('aria-hidden', 'true');
+    }
 }
 
 function initKzBackground() {
-    const input = document.getElementById('kzBgVideoUrl');
-    const savedUrl = localStorage.getItem(KZ_BG_VIDEO_KEY) || KZ_DEFAULT_VIDEO_URL || '';
-    if (input) input.value = savedUrl;
+    let mode = localStorage.getItem(KZ_BG_MODE_KEY);
+    if (!mode) {
+        mode = 'video1';
+        localStorage.setItem(KZ_BG_MODE_KEY, mode);
+    }
+    if (mode === 'default') mode = 'purple';
+    if (mode === 'video' || mode === 'clear') mode = 'video1';
 
-    const mode = localStorage.getItem(KZ_BG_MODE_KEY) || 'default';
-    updateKzBgOptionUI(mode);
-
-    if (mode === 'video' && savedUrl) {
-        // Chờ loading screen xong một chút rồi bật video; lúc chờ = nền đen
-        document.body.classList.add('kz-bg-waiting');
-        setTimeout(function () { playKzBgVideo(savedUrl); }, 500);
-    } else {
-        stopKzBgVideo();
+    // Trong suốt mặc định BẬT (không ghi đè nếu user đã tắt)
+    if (localStorage.getItem(KZ_BG_CLEAR_KEY) === null) {
+        localStorage.setItem(KZ_BG_CLEAR_KEY, '1');
     }
 
-    // Gợi ý mini: mỗi lần vào web, hiện 2 giây rồi tắt
-    setTimeout(showKzBgTip, 400);
+    updateKzBgOptionUI(mode);
+
+    if (mode === 'purple') {
+        stopKzBgVideo();
+    } else if (mode === 'video2') {
+        setTimeout(function () { playKzBgVideo(KZ_VIDEO_2); }, 400);
+    } else {
+        setTimeout(function () { playKzBgVideo(KZ_VIDEO_1); }, 400);
+    }
+
+    setTimeout(showKzBgIntro, 600);
 
     document.addEventListener('click', function (ev) {
         const panel = document.getElementById('kzBgPanel');
@@ -3622,8 +3836,50 @@ function initKzBackground() {
     window.addEventListener('resize', function () {
         const panel = document.getElementById('kzBgPanel');
         if (panel && panel.classList.contains('open')) positionKzBgPanel();
+        const ptr = document.getElementById('kzBgGuidePointer');
+        if (ptr && ptr.classList.contains('show')) positionKzBgGuidePointer();
+    });
+    window.addEventListener('scroll', function () {
+        const ptr = document.getElementById('kzBgGuidePointer');
+        if (ptr && ptr.classList.contains('show')) positionKzBgGuidePointer();
+    }, true);
+}
+
+/* Halloween click effects */
+const KZ_HALLOW_EMOJIS = ['🎃','👻','🦇','🕸','💀','🍬','🧙‍♀️','🌙','✨','🧡'];
+function initKzHalloweenClicks() {
+    document.addEventListener('click', function (e) {
+        // bỏ qua click vào input/button quan trọng? vẫn cho hiện FX nhẹ
+        if (e.target && (e.target.closest && e.target.closest('input, textarea, select'))) return;
+        const n = 3 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < n; i++) {
+            const el = document.createElement('div');
+            el.className = 'kz-hallow-fx';
+            el.textContent = KZ_HALLOW_EMOJIS[Math.floor(Math.random() * KZ_HALLOW_EMOJIS.length)];
+            const ox = (Math.random() - 0.5) * 48;
+            const oy = (Math.random() - 0.5) * 28;
+            el.style.left = (e.clientX + ox) + 'px';
+            el.style.top = (e.clientY + oy) + 'px';
+            el.style.fontSize = (18 + Math.random() * 14) + 'px';
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 2000);
+        }
+    }, true);
+}
+
+/* Ẩn panel admin liên quan shop / nạp xu / kho acc */
+function hideRemovedShopAdminPanels() {
+    const adminView = document.getElementById('view-admin');
+    if (!adminView) return;
+    const kill = ['Cộng / Trừ Xu', 'Quản Lý Cửa Hàng', 'Duyệt Thẻ Cào', 'Quản Lý Số Lượng Kho Acc', 'Cửa Hàng (Acc)', 'Kho Acc'];
+    adminView.querySelectorAll('.admin-panel').forEach(function (panel) {
+        const t = (panel.innerText || '').slice(0, 80);
+        if (kill.some(function (k) { return t.indexOf(k) >= 0; })) {
+            panel.style.display = 'none';
+        }
     });
 }
+
   
 function initGetKey() {
     const list = document.getElementById('getkeyList'); if(!list) return;
