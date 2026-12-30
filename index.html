@@ -683,7 +683,121 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
       .skeleton-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 20px; height: 300px; position: relative; overflow: hidden; }
 .skeleton-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent); animation: skeleton-loading 1.5s infinite; }
 @keyframes skeleton-loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-.profile-section { text-align: center; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; position: relative; }
+.profile-section {
+  text-align: left;
+  padding: 10px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+}
+/* Card nhỏ, trong suốt, KHÔNG blur để không bị mờ */
+.kz-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  max-width: 340px;
+  margin: 0 auto 6px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.kz-hero-card .profile-avatar-box {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  position: relative;
+}
+.kz-hero-card .profile-avatar {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.kz-hero-card .profile-avatar-box::before { inset: -6px; filter: blur(5px); opacity: 0.7; }
+.kz-hero-card .profile-avatar-box::after { inset: -3px; border-width: 2px; }
+.kz-hero-card .profile-orbit-tech { inset: -12px; }
+.kz-hero-card .profile-orbit-tech span {
+  width: 5px; height: 5px; margin: -2.5px;
+  transform: rotate(calc(var(--node,0)*72deg)) translateY(-30px);
+}
+.kz-hero-card .profile-ring { inset: -4px; }
+.kz-hero-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.kz-hero-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kz-hero-name-row .profile-name {
+  font-size: 16px;
+  font-weight: 900;
+  margin: 0;
+  justify-content: flex-start;
+  line-height: 1.15;
+  /* Hiệu ứng chữ chảy xuống */
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e9d5ff 25%,
+    #a855f7 50%,
+    #e9d5ff 75%,
+    #ffffff 100%
+  );
+  background-size: 100% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: kzTextFlowDown 2.8s linear infinite;
+}
+.kz-hero-name-row .verify-icon { width: 16px !important; height: 16px !important; flex-shrink: 0; }
+.kz-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border: 1px solid rgba(192,132,252,0.55);
+  /* Chữ tag chảy xuống */
+  background-image: linear-gradient(
+    180deg,
+    #f5e9ff 0%,
+    #c084fc 30%,
+    #7c3aed 55%,
+    #c084fc 80%,
+    #f5e9ff 100%
+  );
+  background-color: transparent;
+  background-size: 100% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: kzTextFlowDown 3.2s linear infinite;
+}
+@keyframes kzTextFlowDown {
+  0% { background-position: 50% 0%; }
+  100% { background-position: 50% 100%; }
+}
+@media (max-width: 480px) {
+  .kz-hero-card { padding: 7px 10px; gap: 8px; border-radius: 14px; max-width: 300px; }
+  .kz-hero-card .profile-avatar-box,
+  .kz-hero-card .profile-avatar { width: 44px !important; height: 44px !important; }
+  .kz-hero-name-row .profile-name { font-size: 15px; }
+  .kz-hero-tag { font-size: 9px; padding: 2px 8px; }
+}
+
 .profile-avatar-box::before { content: ''; position: absolute; inset: -25px; border-radius: 50%; background: radial-gradient(circle, rgba(168,85,247,0.9) 0%, rgba(139,92,246,0.5) 40%, rgba(168,85,247,0) 70%); filter: blur(12px); animation: firePulse 0.8s infinite alternate; z-index: 1; }
 .profile-avatar-box::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 5px solid var(--purple); border-bottom-color: transparent; z-index: 3; box-shadow: 0 0 20px var(--purple), inset 0 0 10px var(--purple); }
 .profile-avatar { z-index: 2; }
@@ -1573,7 +1687,14 @@ body.kz-bg-waiting #kzBgVideoOverlay{
   opacity:1!important;
 }
 
-/* Transparent UI mode */
+/* Transparent UI mode — thấy video full như app mẫu, chữ vẫn đọc được */
+body.kz-bg-clear{
+  background:transparent!important;
+}
+body.kz-bg-clear #kzBgVideoOverlay{
+  /* Overlay rất mỏng để video lộ rõ */
+  background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.2) 100%)!important;
+}
 body.kz-bg-clear .glass,
 body.kz-bg-clear .clock-widget,
 body.kz-bg-clear .app-list-item,
@@ -1583,20 +1704,55 @@ body.kz-bg-clear .social-pill-btn,
 body.kz-bg-clear .tab-btn,
 body.kz-bg-clear .marquee-container,
 body.kz-bg-clear .drawer-panel,
-body.kz-bg-clear .kz-bg-panel{
-  background:rgba(15,23,42,.28)!important;
-  backdrop-filter:blur(8px)!important;
+body.kz-bg-clear .kz-bg-panel,
+body.kz-bg-clear .kz-hero-card,
+body.kz-bg-clear .section-title,
+body.kz-bg-clear .support-float-btn,
+body.kz-bg-clear .feedback-float-btn,
+body.kz-bg-clear .btn-app-download,
+body.kz-bg-clear .btn-icon{
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
 }
 body.kz-bg-clear .app-list-item,
 body.kz-bg-clear .king-card,
 body.kz-bg-clear .clock-widget,
-body.kz-bg-clear .social-pill-btn,
-body.kz-bg-clear .tab-btn{
-  border-color:rgba(255,255,255,.28)!important;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.25)!important;
+body.kz-bg-clear .tab-btn,
+body.kz-bg-clear .kz-hero-card,
+body.kz-bg-clear .glass{
+  border-color:rgba(255,255,255,.22)!important;
+  background:rgba(255,255,255,.04)!important;
 }
-body.kz-bg-clear #kzBgVideoOverlay{
-  background:linear-gradient(180deg,rgba(7,9,14,.18) 0%,rgba(7,9,14,.28) 55%,rgba(7,9,14,.4) 100%)!important;
+/* Chữ/icon nổi trên video */
+body.kz-bg-clear,
+body.kz-bg-clear .app-list-item,
+body.kz-bg-clear .king-card,
+body.kz-bg-clear h2,
+body.kz-bg-clear h3,
+body.kz-bg-clear h4,
+body.kz-bg-clear .profile-name,
+body.kz-bg-clear .tab-btn,
+body.kz-bg-clear .nav-item,
+body.kz-bg-clear .section-title{
+  text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.35)!important;
+}
+body.kz-bg-clear .app-list-item img,
+body.kz-bg-clear .king-card img{
+  opacity:0.95;
+}
+/* Nút màu vẫn hơi thấy nền trong suốt */
+body.kz-bg-clear .btn-app-download,
+body.kz-bg-clear .tab-btn.active{
+  background:rgba(139,92,246,.35)!important;
+  border:1px solid rgba(255,255,255,.3)!important;
+}
+body.kz-bg-clear .drawer-panel{
+  background:rgba(7,9,14,.55)!important;
+}
+body.kz-bg-clear .kz-bg-panel{
+  background:rgba(8,12,27,.72)!important;
 }
 /* Halloween click FX */
 .kz-hallow-fx{
@@ -1805,20 +1961,25 @@ html.translated-ltr,html.translated-rtl{margin-top:0!important}
 <main>
     <div id="view-home" class="view active">
         <div class="profile-section">
-            <div class="profile-avatar-box">
-                <div class="profile-ring"></div>
-                <div class="profile-orbit-tech" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span>
+            <div class="kz-hero-card">
+                <div class="profile-avatar-box">
+                    <div class="profile-ring"></div>
+                    <div class="profile-orbit-tech" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <img src="logokenzo.png" class="profile-avatar" alt="KENZO">
                 </div>
-                <img src="logokenzo.png" class="profile-avatar" alt="Avatar">
+                <div class="kz-hero-info">
+                    <div class="kz-hero-name-row">
+                        <div class="profile-name">
+                            KENZO
+                            <svg class="verify-icon neon-glow" viewBox="0 0 22 22" style="width:20px;height:20px"><path fill="url(#brandGrad)" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"/><text x="11" y="14.5" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="8.5px" text-anchor="middle" letter-spacing="-0.5px">KZ</text></svg>
+                        </div>
+                        <span class="kz-hero-tag">KENZO VIỆT NAM</span>
+                    </div>
+                </div>
             </div>
-            <div class="profile-badge">🎮 KENZO VIỆT NAM</div>
-            <div class="profile-greeting">Hi, I am</div>
-            <div class="profile-name">
-                KENZO
-                <svg class="verify-icon neon-glow" viewBox="0 0 22 22" style="width: 28px; height: 28px;"><path fill="url(#brandGrad)" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"/><text x="11" y="14.5" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="8.5px" text-anchor="middle" letter-spacing="-0.5px">KZ</text></svg>
-            </div>
-            </div>
+        </div>
         <div class="section-title"><div class="tag"><i class="fa-solid fa-gamepad"></i> TẢI GAME</div><h2>Game Mods</h2></div>
         <div class="tabs">
             <button class="tab-btn active" onclick="filterCategory('ALL', this)">Tất Cả</button>
@@ -2863,6 +3024,7 @@ function loadInboxMessages() {
     const listContainer = document.getElementById('inboxMessageList');
     const badge = document.getElementById('inboxNotiBadge');
 
+    db.ref('inbox/' + currentUser.id).off();
     db.ref('inbox/' + currentUser.id).on('value', snap => {
         const data = snap.val() || {};
         const messages = Object.values(data).reverse();
@@ -2880,7 +3042,7 @@ function loadInboxMessages() {
             return;
         }
 
-        listContainer.innerHTML = messages.map(m => {
+        listContainer.innerHTML = messages.map(escapeKzObj).map(m => {
             const badgeType = m.senderBadgeType || ((m.senderIsAdmin || m.senderUsername === 'dtn26' || m.senderUsername === 'dtn11') ? 'kz' : '');
             const verifyBadge = getUserBadgeHTML({ badgeType: badgeType });
             const unreadClass = m.read ? '' : 'unread';
@@ -2896,7 +3058,7 @@ function loadInboxMessages() {
                     </div>
                     <div class="inbox-body">${m.content}</div>
                     <div class="inbox-actions" onclick="event.stopPropagation()">
-                        <button class="btn-inbox-reply" onclick="openComposeModal('${m.senderUsername}')">
+                        <button class="btn-inbox-reply" data-user="${m.senderUsername}" onclick="openComposeModal(this.dataset.user)">
                             <i class="fa-solid fa-reply"></i> Trả lời
                         </button>
                         <button class="btn-inbox-delete" onclick="deleteInboxMessage('${m.id}')">
@@ -2930,88 +3092,6 @@ function openCustomSupportModal() {
 
 function closeCustomSupportModal() {
     document.getElementById('customSupportModal').classList.remove('active');
-}
-
-// === XỬ LÝ GỬI GÓP Ý VỀ BOT TELEGRAM ===
-function openFeedbackModal() {
-    if (currentUser) {
-        document.getElementById('fbSenderName').value = currentUser.displayName || currentUser.username;
-    }
-    document.getElementById('feedbackModal').classList.add('active');
-}
-
-function closeFeedbackModal() {
-    document.getElementById('feedbackModal').classList.remove('active');
-}
-
-function submitFeedback() {
-    const content = document.getElementById('fbContent').value.trim();
-    const senderInput = document.getElementById('fbSenderName').value.trim();
-
-    if (!content) {
-        return showToast('Vui lòng nhập nội dung góp ý!');
-    }
-
-    const senderInfo = currentUser 
-        ? `${currentUser.username} (ID: ${currentUser.id})` 
-        : (senderInput || 'Khách ẩn danh');
-
-    const msg = `💌 CÓ GÓP Ý MỚI TỪ WEB!\n👤 Người gửi: ${senderInfo}\n🕒 Thời gian: ${new Date().toLocaleString('vi-VN')}\n📝 Nội dung:\n${content}`;
-
-    showToast('Đang gửi góp ý...');
-
-    // Gọi trực tiếp hàm gửi Telegram của web (dùng chung bot với nạp thẻ)
-    sendTelegramMsg(msg)
-        .then(() => {
-            showToast('✅ Cảm ơn bạn! Góp ý đã được gửi đến Admin.');
-            document.getElementById('fbContent').value = '';
-            closeFeedbackModal();
-        })
-        .catch((err) => {
-            console.error('Lỗi gửi góp ý:', err);
-            showToast('Lỗi khi gửi góp ý, vui lòng thử lại sau!');
-        });
-}
-
-  // === XỬ LÝ GỬI GÓP Ý VỀ BOT TELEGRAM ===
-function openFeedbackModal() {
-    if (currentUser) {
-        document.getElementById('fbSenderName').value = currentUser.displayName || currentUser.username;
-    }
-    document.getElementById('feedbackModal').classList.add('active');
-}
-
-function closeFeedbackModal() {
-    document.getElementById('feedbackModal').classList.remove('active');
-}
-
-function submitFeedback() {
-    const content = document.getElementById('fbContent').value.trim();
-    const senderInput = document.getElementById('fbSenderName').value.trim();
-
-    if (!content) {
-        return showToast('Vui lòng nhập nội dung góp ý!');
-    }
-
-    const senderInfo = currentUser 
-        ? `${currentUser.username} (ID: ${currentUser.id})` 
-        : (senderInput || 'Khách ẩn danh');
-
-    const msg = `💌 CÓ GÓP Ý MỚI TỪ WEB!\n👤 Người gửi: ${senderInfo}\n🕒 Thời gian: ${new Date().toLocaleString('vi-VN')}\n📝 Nội dung:\n${content}`;
-
-    showToast('Đang gửi góp ý...');
-
-    // Gọi trực tiếp hàm gửi Telegram của web (dùng chung bot với nạp thẻ)
-    sendTelegramMsg(msg)
-        .then(() => {
-            showToast('✅ Cảm ơn bạn! Góp ý đã được gửi đến Admin.');
-            document.getElementById('fbContent').value = '';
-            closeFeedbackModal();
-        })
-        .catch((err) => {
-            console.error('Lỗi gửi góp ý:', err);
-            showToast('Lỗi khi gửi góp ý, vui lòng thử lại sau!');
-        });
 }
 
 const firebaseConfig = {
@@ -3086,6 +3166,11 @@ function applyKzMaintenance() {
     if (status) status.innerHTML = kzMaintenanceData.enabled
         ? '<span style="color:#f87171;font-weight:900;">● ĐANG BẬT BẢO TRÌ</span>' + (kzMaintenanceData.reason ? ' — ' + escapeKzText(kzMaintenanceData.reason) : ' — Không hiển thị lý do')
         : '<span style="color:#34d399;font-weight:900;">● WEBSITE ĐANG HOẠT ĐỘNG</span>';
+}
+function escapeKzObj(o) {
+    const out = {};
+    Object.keys(o || {}).forEach(k => { out[k] = typeof o[k] === 'string' ? escapeKzText(o[k]) : o[k]; });
+    return out;
 }
 function escapeKzText(value) {
     return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -3251,6 +3336,7 @@ db.ref('apps').on('value', (snap) => {
         db.ref('apps').set(obj); return;
     }
     if (typeof renderStore === 'function') renderStore();
+    renderSaved();
     if (typeof renderAdminPanel === 'function') renderAdminPanel();
 });
 
@@ -3296,33 +3382,27 @@ if (currentUserId) {
     });
 }
 
-// Cho phép tài khoản dtn11 hoặc các tài khoản có cờ isAdmin được tải danh sách user
-db.ref('users').on('value', (snap) => {
-    const data = snap.val() || {};
-    if (currentUser && (currentUser.isAdmin === true || currentUser.username === 'dtn26' || currentUser.username === 'dtn11')) {
-        let validUsers = [];
-        Object.keys(data).forEach(key => {
-            const u = data[key];
-            if (!u || !u.username || !u.id) {
-                db.ref('users/' + key).remove(); // Tự động xóa sạch rác undefined
-            } else {
-                validUsers.push(u);
-            }
-        });
-        users = validUsers;
-        if (typeof renderAdminPanel === 'function') renderAdminPanel();
+// Dữ liệu nhạy cảm: chỉ tải khi người đang đăng nhập là Admin
+let kzAdminRefs = [];
+function syncKzAdminListeners() {
+    if (!isKzAdmin()) {
+        kzAdminRefs.forEach(r => r.off()); kzAdminRefs = [];
+        users = []; cardRequests = []; visits = []; adminAccountsData = [];
+        return;
     }
-});
-
-db.ref('card_requests').on('value', (snap) => {
-    const data = snap.val() || {}; cardRequests = Object.values(data);
-    if (typeof renderAdminPanel === 'function') renderAdminPanel();
-});
-
-db.ref('visits').limitToLast(100).on('value', (snap) => {
-    const data = snap.val() || {}; visits = Object.values(data).reverse();
-    if (typeof renderAdminPanel === 'function') renderAdminPanel();
-});
+    if (kzAdminRefs.length) return;
+    const watch = (ref, handler) => { kzAdminRefs.push(ref); ref.on('value', handler); };
+    watch(db.ref('users'), snap => {
+        users = Object.values(snap.val() || {}).filter(u => u && u.username && u.id);
+        renderAdminPanel();
+    });
+    watch(db.ref('card_requests'), snap => { cardRequests = Object.values(snap.val() || {}); renderAdminPanel(); });
+    watch(db.ref('visits').limitToLast(100), snap => { visits = Object.values(snap.val() || {}).reverse(); renderAdminPanel(); });
+    watch(db.ref('admin_accounts'), snap => {
+        adminAccountsData = Object.values(snap.val() || {}).filter(a => a && a.id && a.username);
+        renderAdminCreatedList();
+    });
+}
 
 db.ref('broadcast').on('value', (snap) => {
     const data = snap.val();
@@ -3482,7 +3562,9 @@ window.onload = () => {
                 
                 setTimeout(() => { 
                     loadingScreen.style.display = 'none'; 
-                    document.body.style.overflow = 'auto'; 
+                    document.body.style.overflow = 'auto';
+                    // Chỉ hiện gợi ý đổi nền SAU khi vào web
+                    if (typeof showKzBgIntro === 'function') setTimeout(showKzBgIntro, 400);
                 }, 800); 
             }, 300);
         }
@@ -3816,7 +3898,7 @@ function initKzBackground() {
         setTimeout(function () { playKzBgVideo(KZ_VIDEO_1); }, 400);
     }
 
-    setTimeout(showKzBgIntro, 600);
+    /* intro: hiện sau loading */
 
     document.addEventListener('click', function (ev) {
         const panel = document.getElementById('kzBgPanel');
@@ -3914,12 +3996,13 @@ function closeSupportModal() { document.getElementById('supportModal').classList
 function showSkeleton(id) { const g = document.getElementById(id); if(g) g.innerHTML = Array(2).fill(0).map(() => `<div class="skeleton-card"></div>`).join(''); }
 
 function updateAuthUI() {
+    syncKzAdminListeners();
     applyKzMaintenance();
     const headerAuth = document.getElementById('headerAuth');
     if (currentUser) {
         const coins = Number((currentUser.coins || 0).toFixed(2));
         const avatarHtml = currentUser.avatar 
-            ? `<img src="${currentUser.avatar}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`
+            ? `<img src="${escapeKzText(currentUser.avatar)}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`
             : `<i class="fa-solid fa-user" style="font-size: 20px; color: var(--purple);"></i>`;
         
         // Hiển thị thông tin User trong Menu
@@ -3931,8 +4014,7 @@ function updateAuthUI() {
                     </div>
                     <div style="flex: 1;">
                            <div style="font-weight: 800; font-size: 15px; display: flex; align-items: center;">
-                            ${currentUser.displayName || currentUser.username} ${getUserBadgeHTML(currentUser)}
-                        </div>
+                            ${escapeKzText(currentUser.displayName || currentUser.username)} ${getUserBadgeHTML(currentUser)}
                         </div>
                         <div style="font-size: 13px; color: #f59e0b; font-weight: bold;"><i class="fa-solid fa-coins"></i> ${coins} Xu</div>
                     </div>
@@ -4442,10 +4524,7 @@ function closeCardNoticeModal() {
 }
 
 function redeemCode() {
-    if(!currentUser) return showToast('Vui lòng đăng nhập!');
-    const codeInput = document.getElementById('redeemCode').value.toUpperCase();
-    const validCodes = { 'KENZO_10K': 10, 'KENZO_20K': 20, 'KENZO_50K': 50, 'KENZO_100K': 100 };
-    if(validCodes[codeInput]) { db.ref('users/' + currentUser.id + '/coins').transaction(c => (c || 0) + validCodes[codeInput]); showToast(`Nhận được ${validCodes[codeInput]} Xu.`); document.getElementById('redeemCode').value = ''; } else { showToast('Mã Code không hợp lệ!'); }
+    showToast('Tính năng nhập code đang tạm khóa để bảo mật.');
 }
 
 function savePurchaseHistory(itemName, price, info) {
@@ -4471,7 +4550,7 @@ function renderPurchaseHistory() {
 
     const tbody = document.getElementById('adminUserList'); 
     if(tbody) { 
-        tbody.innerHTML = users.map(u => `
+        tbody.innerHTML = users.map(escapeKzObj).map(u => `
         <tr>
             <td style="color:#f59e0b; font-weight:bold;">${u.id}</td>
             <td>${u.username} ${getUserBadgeHTML(u)}</td>
@@ -4507,12 +4586,12 @@ function renderPurchaseHistory() {
     if(cardContainer) {
         if (cardRequests.length === 0) { cardContainer.innerHTML = '<p style="color: #94a3b8; text-align: center;">Không có thẻ nào đang chờ duyệt.</p>'; } 
         else {
-            cardContainer.innerHTML = cardRequests.map(req => `<div style="background: rgba(0,0,0,0.3); border: 1px solid #ec4899; padding: 15px; border-radius: 12px; margin-bottom: 10px;"><div style="display: flex; justify-content: space-between; margin-bottom: 10px;"><b style="color: #ec4899;">ID: ${req.userId}</b><span style="font-size: 12px; color: #94a3b8;">${req.time}</span></div><p style="font-size: 13px; color: white; margin-bottom: 5px;">User: <b>${req.username}</b> - Mệnh giá: <b style="color: #f59e0b;">${req.amount}đ</b></p><p style="font-size: 13px; color: #94a3b8; margin-bottom: 10px;">Seri: ${req.seri} | Code: ${req.code}</p><div style="display: flex; gap: 10px;"><button onclick="approveCard('${req.id}', '${req.userId}', ${req.amount})" class="btn-app-download" style="background: #10b981; width: 100%; padding: 8px; font-size: 13px;">Duyệt</button><button onclick="rejectCard('${req.id}')" class="btn-app-download" style="background: #ef4444; width: 100%; padding: 8px; font-size: 13px;">Từ chối</button></div></div>`).join('');
+            cardContainer.innerHTML = cardRequests.map(escapeKzObj).map(req => `<div style="background: rgba(0,0,0,0.3); border: 1px solid #ec4899; padding: 15px; border-radius: 12px; margin-bottom: 10px;"><div style="display: flex; justify-content: space-between; margin-bottom: 10px;"><b style="color: #ec4899;">ID: ${req.userId}</b><span style="font-size: 12px; color: #94a3b8;">${req.time}</span></div><p style="font-size: 13px; color: white; margin-bottom: 5px;">User: <b>${req.username}</b> - Mệnh giá: <b style="color: #f59e0b;">${req.amount}đ</b></p><p style="font-size: 13px; color: #94a3b8; margin-bottom: 10px;">Seri: ${req.seri} | Code: ${req.code}</p><div style="display: flex; gap: 10px;"><button onclick="approveCard('${req.id}', '${req.userId}', ${req.amount})" class="btn-app-download" style="background: #10b981; width: 100%; padding: 8px; font-size: 13px;">Duyệt</button><button onclick="rejectCard('${req.id}')" class="btn-app-download" style="background: #ef4444; width: 100%; padding: 8px; font-size: 13px;">Từ chối</button></div></div>`).join('');
         }
     }
 
     const visitContainer = document.getElementById('adminVisitList');
-    if(visitContainer) { visitContainer.innerHTML = visits.map(v => `<tr><td>${v.time}</td><td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${v.device}">${v.device.split(' ')[0]}</td></tr>`).join(''); }
+    if(visitContainer) { visitContainer.innerHTML = visits.map(escapeKzObj).map(v => `<tr><td>${v.time}</td><td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${v.device}">${v.device.split(' ')[0]}</td></tr>`).join(''); }
 }
 
 function normalizeGameOsList(rawOs) {
@@ -4603,16 +4682,7 @@ function updateStock(itemId) {
     }
     db.ref('shop/' + itemId).set(item).then(() => showToast('✅ Đã đồng bộ tất cả thiết bị!')).catch(err => showToast('Lỗi: ' + err.message));
 }
-function adminAddCoins() {
-    const idInput = document.getElementById('adminUserId').value.trim(), amountInput = parseInt(document.getElementById('adminCoinAmount').value);
-    if(!idInput || isNaN(amountInput)) return showToast('Nhập ID và số xu!');
-    db.ref('users/' + idInput).once('value').then(snap => {
-        if (!snap.exists()) return showToast('Không tìm thấy ID!');
-        db.ref('users/' + idInput + '/coins').transaction((coins) => (coins || 0) + amountInput);
-        showToast(`Đã cộng ${amountInput} xu cho ID ${idInput}!`); document.getElementById('adminUserId').value = ''; document.getElementById('adminCoinAmount').value = '';
-    });
-  }
-      function openLockUserModal(id) {
+function openLockUserModal(id) {
     userToLock = id;
     document.getElementById('lockReasonInput').value = '';
     document.getElementById('lockUserModal').classList.add('active');
@@ -4620,8 +4690,8 @@ function adminAddCoins() {
 
 // === XEM TOÀN BỘ THÔNG TIN CHI TIẾT USER ===
 function openUserInfoModal(id) {
-    const u = users.find(user => user.id === id);
-    if (!u) return showToast('Không tìm thấy dữ liệu user!');
+    const u = escapeKzObj(users.find(user => user.id === id));
+    if (!u.id) return showToast('Không tìm thấy dữ liệu user!');
 
     document.getElementById('uiModalUsername').innerText = u.username || 'N/A';
 
@@ -4698,9 +4768,8 @@ function openEditModal(type, id) {
             document.getElementById('egName').value = item.name;
             document.getElementById('egPkg').value = item.pkg || '';
             document.getElementById('egSize').value = item.size || '';
-            if (document.getElementById('egOs')) {
-                document.getElementById('egOs').value = (item.os || 'ANDROID').toUpperCase();
-            }
+            const osList = normalizeGameOsList(item.os);
+            document.querySelectorAll('.eg-os-cb').forEach(cb => { cb.checked = osList.includes(cb.value); });
             if (document.getElementById('egVer')) {
                 document.getElementById('egVer').value = item.version || 'V1';
             }
@@ -4875,87 +4944,109 @@ function showToast(msg) {
 function createBambooTrees() {
   const screen = document.getElementById('loadingScreen');
   if (!screen || screen.querySelector('.kz-bamboo')) return;
-  const svg = `<svg viewBox="0 0 220 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  const svg = `<svg viewBox="0 0 260 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
-    <linearGradient id="kzTreCulm" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1a3d1a"/>
-      <stop offset="35%" stop-color="#3d8b3d"/>
-      <stop offset="55%" stop-color="#6bcf6b"/>
-      <stop offset="78%" stop-color="#2f6b2f"/>
-      <stop offset="100%" stop-color="#143214"/>
+    <linearGradient id="culmA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d2818"/>
+      <stop offset="22%" stop-color="#1b5e20"/>
+      <stop offset="48%" stop-color="#66bb6a"/>
+      <stop offset="62%" stop-color="#a5d6a7"/>
+      <stop offset="82%" stop-color="#2e7d32"/>
+      <stop offset="100%" stop-color="#0a1f12"/>
     </linearGradient>
-    <linearGradient id="kzTreLeaf" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#9ae69a"/>
-      <stop offset="50%" stop-color="#3cb371"/>
-      <stop offset="100%" stop-color="#1e5c1e"/>
+    <linearGradient id="culmB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a1a10"/>
+      <stop offset="40%" stop-color="#388e3c"/>
+      <stop offset="70%" stop-color="#81c784"/>
+      <stop offset="100%" stop-color="#1b4332"/>
     </linearGradient>
-    <linearGradient id="kzTreCulm2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0f2a0f"/>
-      <stop offset="40%" stop-color="#2e7d32"/>
-      <stop offset="70%" stop-color="#66bb6a"/>
-      <stop offset="100%" stop-color="#1b4d1b"/>
+    <linearGradient id="leafG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8e6c9"/>
+      <stop offset="35%" stop-color="#66bb6a"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
     </linearGradient>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#81c784"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
   </defs>
-  <!-- thân tre phụ phía sau -->
-  <g opacity="0.75">
-    <path d="M48 520 V95" stroke="url(#kzTreCulm2)" stroke-width="11" stroke-linecap="round"/>
-    <line x1="40" y1="160" x2="56" y2="160" stroke="#0d2a0d" stroke-width="2.2"/>
-    <line x1="40" y1="250" x2="56" y2="250" stroke="#0d2a0d" stroke-width="2.2"/>
-    <line x1="40" y1="340" x2="56" y2="340" stroke="#0d2a0d" stroke-width="2.2"/>
-    <line x1="40" y1="430" x2="56" y2="430" stroke="#0d2a0d" stroke-width="2.2"/>
+  <!-- đất gốc -->
+  <ellipse cx="130" cy="548" rx="95" ry="10" fill="#05140a" opacity="0.65"/>
+  <!-- thân phụ trái (xa) -->
+  <g opacity="0.7">
+    <path d="M52 548 C50 420,48 300,46 180 C45 120,44 80,48 55" fill="none" stroke="url(#culmB)" stroke-width="13" stroke-linecap="round"/>
+    <g stroke="#062010" stroke-width="2">
+      <line x1="40" y1="120" x2="56" y2="118"/><line x1="39" y1="200" x2="57" y2="198"/>
+      <line x1="39" y1="290" x2="57" y2="288"/><line x1="40" y1="380" x2="56" y2="378"/>
+      <line x1="41" y1="470" x2="55" y2="468"/>
+    </g>
   </g>
-  <!-- thân tre chính -->
-  <path d="M110 520 V40" stroke="url(#kzTreCulm)" stroke-width="16" stroke-linecap="round"/>
-  <!-- đốt tre -->
-  <g stroke="#0a220a" stroke-width="2.8" stroke-linecap="round">
-    <line x1="98" y1="95" x2="122" y2="95"/>
-    <line x1="97" y1="155" x2="123" y2="155"/>
-    <line x1="96" y1="220" x2="124" y2="220"/>
-    <line x1="96" y1="290" x2="124" y2="290"/>
-    <line x1="97" y1="360" x2="123" y2="360"/>
-    <line x1="98" y1="430" x2="122" y2="430"/>
-    <line x1="99" y1="490" x2="121" y2="490"/>
+  <!-- thân chính -->
+  <path d="M130 548 C128 400,126 260,124 120 C123 70,122 35,126 18" fill="none" stroke="url(#culmA)" stroke-width="18" stroke-linecap="round"/>
+  <!-- highlight thân -->
+  <path d="M124 540 C122 400,120 260,119 120 C118 70,118 40,120 22" fill="none" stroke="#c8e6c9" stroke-width="2.2" opacity="0.35" stroke-linecap="round"/>
+  <!-- đốt tre chi tiết -->
+  <g stroke="#04150c" stroke-width="3" stroke-linecap="round">
+    <line x1="114" y1="70" x2="138" y2="68"/>
+    <line x1="113" y1="130" x2="139" y2="128"/>
+    <line x1="112" y1="195" x2="140" y2="193"/>
+    <line x1="112" y1="265" x2="140" y2="263"/>
+    <line x1="113" y1="340" x2="139" y2="338"/>
+    <line x1="114" y1="415" x2="138" y2="413"/>
+    <line x1="115" y1="485" x2="137" y2="483"/>
   </g>
-  <!-- thân tre thứ 3 -->
-  <g opacity="0.88">
-    <path d="M168 520 V120" stroke="url(#kzTreCulm2)" stroke-width="12" stroke-linecap="round"/>
-    <line x1="159" y1="190" x2="177" y2="190" stroke="#0d2a0d" stroke-width="2.2"/>
-    <line x1="159" y1="280" x2="177" y2="280" stroke="#0d2a0d" stroke-width="2.2"/>
-    <line x1="159" y1="370" x2="177" y2="370" stroke="#0d2a0d" stroke-width="2.2"/>
-    <line x1="159" y1="455" x2="177" y2="455" stroke="#0d2a0d" stroke-width="2.2"/>
+  <!-- vòng đốt nổi -->
+  <g fill="none" stroke="#a5d6a7" stroke-width="1.2" opacity="0.45">
+    <ellipse cx="126" cy="70" rx="12" ry="3.2"/>
+    <ellipse cx="126" cy="130" rx="13" ry="3.4"/>
+    <ellipse cx="126" cy="195" rx="14" ry="3.5"/>
+    <ellipse cx="126" cy="265" rx="14" ry="3.5"/>
+    <ellipse cx="126" cy="340" rx="13" ry="3.3"/>
   </g>
-  <!-- cành + lá chi tiết -->
-  <g fill="url(#kzTreLeaf)" stroke="#145214" stroke-width="0.6">
-    <!-- tầng trên -->
-    <path d="M110 70 C70 55,40 40,22 28 C48 42,72 55,110 62 Z"/>
-    <path d="M110 70 C150 52,180 38,200 24 C174 40,148 54,110 62 Z"/>
-    <path d="M110 88 C75 78,48 62,28 48 C52 64,78 78,110 82 Z"/>
-    <path d="M110 88 C148 74,178 58,198 42 C172 58,146 74,110 82 Z"/>
-    <!-- tầng giữa -->
-    <path d="M110 150 C68 140,36 118,14 98 C42 120,72 140,110 144 Z"/>
-    <path d="M110 150 C155 136,188 112,208 90 C180 114,150 136,110 144 Z"/>
-    <path d="M110 175 C72 168,42 148,20 128 C46 148,76 166,110 170 Z"/>
-    <path d="M110 175 C150 164,182 144,204 122 C176 144,148 162,110 170 Z"/>
-    <!-- tầng thấp hơn -->
-    <path d="M110 250 C65 242,32 218,10 192 C40 218,72 240,110 244 Z"/>
-    <path d="M110 250 C158 238,192 212,214 184 C186 212,152 236,110 244 Z"/>
-    <path d="M48 200 C28 188,12 168,4 150 C20 170,36 188,52 198 Z"/>
-    <path d="M168 205 C188 192,204 172,214 152 C198 172,182 190,164 202 Z"/>
-    <!-- cành ngang giữa thân -->
-    <path d="M110 320 C78 312,52 298,34 278 C56 298,80 312,110 316 Z"/>
-    <path d="M110 320 C145 310,172 294,192 272 C170 294,144 310,110 316 Z"/>
+  <!-- thân phụ phải -->
+  <g opacity="0.82">
+    <path d="M198 548 C196 430,194 310,192 200 C191 140,190 95,194 70" fill="none" stroke="url(#culmB)" stroke-width="14" stroke-linecap="round"/>
+    <g stroke="#062010" stroke-width="2.2">
+      <line x1="185" y1="140" x2="203" y2="138"/><line x1="184" y1="230" x2="204" y2="228"/>
+      <line x1="184" y1="330" x2="204" y2="328"/><line x1="185" y1="430" x2="203" y2="428"/>
+    </g>
   </g>
-  <!-- lá nhỏ thêm chi tiết -->
-  <g fill="#4caf50" opacity="0.85">
-    <ellipse cx="42" cy="62" rx="14" ry="5" transform="rotate(-28 42 62)"/>
-    <ellipse cx="178" cy="58" rx="15" ry="5" transform="rotate(32 178 58)"/>
-    <ellipse cx="30" cy="130" rx="13" ry="4.5" transform="rotate(-35 30 130)"/>
-    <ellipse cx="190" cy="125" rx="14" ry="4.5" transform="rotate(30 190 125)"/>
-    <ellipse cx="55" cy="235" rx="12" ry="4" transform="rotate(-22 55 235)"/>
-    <ellipse cx="168" cy="240" rx="12" ry="4" transform="rotate(25 168 240)"/>
+  <!-- lá cụm trên -->
+  <g>
+    <path d="M126 40 C90 28,55 12,28 0 C60 18,90 32,126 36 Z" fill="url(#leafG)"/>
+    <path d="M126 40 C165 26,200 10,230 -2 C198 16,168 30,126 36 Z" fill="url(#leafDark)"/>
+    <path d="M126 58 C88 48,52 28,26 10 C58 30,92 48,126 54 Z" fill="url(#leafG)"/>
+    <path d="M126 58 C166 46,202 26,228 8 C196 28,162 46,126 54 Z" fill="url(#leafDark)"/>
+    <path d="M126 78 C95 72,68 58,48 40 C72 58,98 72,126 74 Z" fill="url(#leafG)" opacity="0.9"/>
+    <path d="M126 78 C158 70,186 54,208 36 C182 54,154 68,126 74 Z" fill="url(#leafDark)" opacity="0.9"/>
   </g>
-  <!-- gốc / đất nhẹ -->
-  <ellipse cx="110" cy="512" rx="70" ry="8" fill="#0a1a0a" opacity="0.55"/>
+  <!-- lá tầng giữa -->
+  <g>
+    <path d="M126 145 C80 132,42 105,12 78 C48 108,84 132,126 138 Z" fill="url(#leafG)"/>
+    <path d="M126 145 C175 128,215 98,246 68 C208 100,170 128,126 138 Z" fill="url(#leafDark)"/>
+    <path d="M126 175 C85 165,48 140,20 112 C52 140,88 162,126 168 Z" fill="url(#leafG)" opacity="0.92"/>
+    <path d="M126 175 C170 160,208 132,236 102 C200 134,164 158,126 168 Z" fill="url(#leafDark)" opacity="0.92"/>
+    <!-- lá đơn chi tiết -->
+    <ellipse cx="48" cy="95" rx="22" ry="7" transform="rotate(-32 48 95)" fill="#4caf50"/>
+    <ellipse cx="210" cy="88" rx="24" ry="7.5" transform="rotate(28 210 88)" fill="#388e3c"/>
+    <ellipse cx="36" cy="150" rx="18" ry="6" transform="rotate(-38 36 150)" fill="#66bb6a"/>
+    <ellipse cx="222" cy="145" rx="19" ry="6" transform="rotate(34 222 145)" fill="#2e7d32"/>
+  </g>
+  <!-- cành ngang + lá thấp -->
+  <g>
+    <path d="M126 250 C78 240,40 215,14 185 C48 215,86 238,126 244 Z" fill="url(#leafG)" opacity="0.88"/>
+    <path d="M126 250 C178 236,218 208,246 176 C212 210,172 236,126 244 Z" fill="url(#leafDark)" opacity="0.88"/>
+    <path d="M52 200 C30 188,14 168,6 148 C22 168,40 188,56 198 Z" fill="#43a047"/>
+    <path d="M200 208 C222 194,240 172,250 150 C232 172,214 192,196 206 Z" fill="#2e7d32"/>
+    <path d="M126 320 C90 312,60 295,40 272 C64 294,94 312,126 316 Z" fill="url(#leafG)" opacity="0.8"/>
+    <path d="M126 320 C164 310,194 292,216 268 C190 292,160 310,126 316 Z" fill="url(#leafDark)" opacity="0.8"/>
+  </g>
+  <!-- chồi non trên đỉnh -->
+  <path d="M126 18 C118 8,112 0,110 -8 C116 0,122 8,126 14 Z" fill="#a5d6a7"/>
+  <path d="M126 18 C136 6,144 -2,148 -10 C140 0,132 8,126 14 Z" fill="#81c784"/>
 </svg>`;
   const left = document.createElement('div');
   left.className = 'kz-bamboo left';
@@ -5299,7 +5390,7 @@ function renderAdminCreatedList() {
         return;
     }
 
-    container.innerHTML = adminAccountsData.map(acc => {
+    container.innerHTML = adminAccountsData.map(escapeKzObj).map(acc => {
         const perms = Array.isArray(acc.permissions) ? acc.permissions : [];
         const permBadges = perms.length
             ? perms.map(p => `<span class="tag tag-purple" style="font-size:10px; padding:2px 7px;">${ADMIN_PERMISSION_LABELS[p] || p}</span>`).join('')
@@ -5452,13 +5543,7 @@ function deleteAdminAccountRecord(accId) {
     );
 }
 
-db.ref('admin_accounts').on('value', (snap) => {
-    const data = snap.val() || {};
-    adminAccountsData = Object.values(data).filter(item => item && item.id && item.username);
-    renderAdminCreatedList();
-});
-
-  const ADMIN_PANEL_PERM_MAP = [
+const ADMIN_PANEL_PERM_MAP = [
     { perm: 'broadcast', matchText: 'Gửi Thông Báo Hàng Loạt' },
     { perm: 'coins', matchText: 'Cộng / Trừ Xu Thành Viên' },
     { perm: 'admin_accounts', matchText: 'Tạo & Phân Quyền Tài Khoản Admin' },
